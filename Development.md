@@ -1,7 +1,7 @@
 By default, our services are configured to run in a single docker-compose network. This page provides detail on how to operate and change these services including running services locally.
 
 <p align="center">
-<img width="371" height="301" alt="ArchDiagram" src="https://github.com/user-attachments/assets/1afc1fe5-d584-4dc3-a056-0affb61f285a" />
+<img width="371" height="301" alt="ArchDiagram" src="https://github.com/user-attachments/assets/d97dc9f5-4b52-4e82-9e9e-d547e8f5ca00" />
 </p>
 
 
