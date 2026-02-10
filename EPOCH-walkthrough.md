@@ -18,28 +18,28 @@ Upload the [example gas .csv data](https://github.com/user-attachments/files/252
 
 <img width="940" height="530" alt="image" src="https://github.com/user-attachments/assets/34cf4c35-83f9-44e0-910e-733f4062d1eb" />
 
-Upload the example electricity data. Note this must be at least for some of the same baseline time period as the gas data.
+Upload the [example electricity .csv data](https://github.com/user-attachments/files/25214564/community_centre_elec.csv).
+Note this must be at least for some of the same baseline time period as the gas data.
  
 <img width="940" height="592" alt="image" src="https://github.com/user-attachments/assets/600cf5fc-9515-48dc-959e-20eb598c08a6" />
 
 Take good care not to mix up gas and electricity baseline data. This can easily result in data that looks credible for each but gives very erroneous analysis!
 Next, add the solar locations. We recommend free tools such as Open Solar or Easy PV to determine these parameters for your sites.
-Data for “West roof”
+Data for “West roof”:
 
 <img width="940" height="780" alt="image" src="https://github.com/user-attachments/assets/ecbeaf06-401e-4115-9b59-0a544aa1b007" />
  
 Be sure to click “add solar location” each time.
 
-Data for “Shallow South Roof”
+Data for “Shallow South Roof”:
  
-<img width="940" height="780" alt="image" src="https://github.com/user-attachments/assets/ca2b61cb-0651-420e-be6d-f854830a1457" />
+<img width="940" height="791" alt="image" src="https://github.com/user-attachments/assets/a58cbfb4-599b-4f4a-bc61-b279ac1196e4" />
 
-Data for “Steep South Roof”
+Data for “Steep South Roof”:
 
 <img width="940" height="774" alt="image" src="https://github.com/user-attachments/assets/86717193-6f23-4d3b-b315-9cfc1f993428" />
-
  
-Data for “East Roof”
+Data for “East Roof”:
  
 <img width="940" height="776" alt="image" src="https://github.com/user-attachments/assets/6846f25d-2e27-4760-9886-4b6aff55c7b4" />
  
@@ -47,15 +47,20 @@ Next configure the Site baseline parameters as below:
 
 <img width="880" height="1415" alt="image" src="https://github.com/user-attachments/assets/14563a93-597e-4e41-aba1-7b6f7b51e342" />
 
-
-Be sure to toggle on “incumbent” in all of the baseline assets[text](url) incumbent” in all of the baseline assets[SL5.1], as this tells the EPOCH simulator that the baseline equipment has already been paid for and installed. For simplicity, in this example, we are assume that the incumbent equipment is new, that is age 0 years, but at real sites it is essential understand the age and lifetime of existing equipment for accurate NPV calculations. The NPV calculation accounts for like-for-like replacement cost at the end of life-time where the lifetime falls within the NPV time horizon, or the residual value if the lifetime is beyond the time horizon. This includes equipment in the baseline. To exemplify: it is important to account for the fact that even in the baseline case you must replace a gas boiler with like-for-like at the end of its lifetime to continue business as usual.
+Be sure to toggle on “incumbent” in all of the baseline assets, as this tells the EPOCH simulator that the baseline equipment has already been paid for and installed. For simplicity, in this example, we are assume that the incumbent equipment is new, that is age 0 years, but at real sites it is essential understand the age and lifetime of existing equipment for accurate NPV calculations. The NPV calculation accounts for like-for-like replacement cost at the end of life-time where the lifetime falls within the NPV time horizon, or the residual value if the lifetime is beyond the time horizon. This includes equipment in the baseline. To exemplify: it is important to account for the fact that even in the baseline case you must replace a gas boiler with like-for-like at the end of its lifetime to continue business as usual.
 Alternatively, you can upload the .json file with all the baseline parameters described. Note that baseline parameters can also be downloaded as a human readable .json file.
-Be sure to click “add site baseline” before clicking next. Finally, there is the option upload the PHPP excel file for this site. Note that your PHPP file name must not have spaces – only underscores. Currently PHPP 10.3 is supported, but you must own a license to use this proprietary tool, this can be purchased from the Passive House Institute https://passivehouse.com/en/home/planning-tools/.
+Be sure to click “add site baseline” before clicking next. 
+
+Finally, there is the option upload the PHPP excel file for this site. Note that your PHPP file name must not have spaces – only underscores. Currently PHPP 10.3 is supported, but you must own a license to use this proprietary tool, this can be purchased from the Passive House Institute https://passivehouse.com/en/home/planning-tools/.
 
 <img width="940" height="464" alt="image" src="https://github.com/user-attachments/assets/88ae0614-9611-4d01-85a8-98a2b26bf6ce" />
 
+For the purposes of this walkthrough example we have created an Excel file:
+[Community_Centre_PHPP_demo.xlsx](https://github.com/user-attachments/files/25214655/Community_Centre_PHPP_demo.xlsx) that parses the relevant data in the same way as the original PHPP excel model. Upload this now.
+
 In the likely event you don’t have a PHPP excel file initially – this step can be skipped and there will be no fabric intervention indexes generated and associated costs.
-The building PHPP (Passive House Planning Package) sets the baseline building fabric performance and must be completed by a qualified surveyor to ensure accurate data. The survey process must also determine which fabric interventions are feasible and compatible with the specific building, both individually and in combination. This allows for calculation of all individual feasible fabric interventions and their compatible combinations. Each combination of fabric intervention leads to a separate reduced thermal load profile calculated from the baseline and commensurate reduction in heat loss. These combinations of feasible interventions are denoted by “fabric intervention” index. CAPEX costs for fabric are currently calculated on square meterage basis and not editable in the cost model. 
+The building PHPP (Passive House Planning Package) sets the baseline building fabric performance and must be completed by a qualified surveyor to ensure accurate data. The survey process must also determine which fabric interventions are feasible and compatible with the specific building, both individually and in combination. This allows for calculation of all individual feasible fabric interventions and their compatible combinations. Each combination of fabric intervention leads to a separate reduced thermal load profile calculated from the baseline and commensurate reduction in heat loss. These combinations of feasible interventions are denoted by “fabric intervention” index. CAPEX costs for fabric are currently calculated on square meterage basis and not editable in the cost model.
+
 The combinations to consider are set in the next step. Options should only be selected in this step if a PHPP survey has been completed and recommended fabric options are available.
 Select: 
 •	Cavity Wall Insulation (Full Fill)
