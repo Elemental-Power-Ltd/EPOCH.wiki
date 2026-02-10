@@ -191,7 +191,7 @@ Scenario Tab parameters are the same…
  
 Clicking on the “Show Analysis” button will show you a stacked bar chart of all the half hourly site energy flows for that scenario. Initially just the electrical flows are shown for the first day.  
  
-<img width="940" height="514" alt="image" src="https://github.com/user-attachments/assets/b1e186b4-845a-4598-b74a-d004c1c86507" />
+<img width="940" height="469" alt="image" src="https://github.com/user-attachments/assets/bbb26a32-8d3f-4f48-b7df-e533355a839b" />
 
 You can add heat flows by clicking “Show all” in the data set drop down to the right of the plot:
 <img width="940" height="426" alt="image" src="https://github.com/user-attachments/assets/8ec6d102-3a12-4e80-9881-8e9942bf4c04" />
