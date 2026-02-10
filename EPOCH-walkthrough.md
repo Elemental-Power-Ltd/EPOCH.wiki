@@ -14,7 +14,7 @@ Click “Select existing” select “Community_centre_example” and click next
  
 <img width="942" height="577" alt="image" src="https://github.com/user-attachments/assets/450336de-74c4-4199-adaf-83a34edc279d" />
 
-Upload the [example gas .csv data](https://github.com/user-attachments/files/25214507/community_centre_gas.csv by selecting the file from its local folder and then clicking “upload”. We strongly recommend any new meter data is uploaded in exactly [this format](https://github.com/Elemental-Power-Ltd/EPOCH/wiki/Data-Upload-and-Sources).
+Upload the [example gas .csv data](https://github.com/user-attachments/files/25214507/community_centre_gas.csv) by selecting the file from its local folder and then clicking “upload”. We strongly recommend any new meter data is uploaded in exactly [this format](https://github.com/Elemental-Power-Ltd/EPOCH/wiki/Data-Upload-and-Sources).
 
 <img width="940" height="530" alt="image" src="https://github.com/user-attachments/assets/34cf4c35-83f9-44e0-910e-733f4062d1eb" />
 
