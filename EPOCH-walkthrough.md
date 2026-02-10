@@ -1,4 +1,4 @@
-This walkthrough assumes that you have an instance of all the EPOCH services running with no prior site data in the database service. If that is not the case, please read the set-up [Wiki](https://github.com/Elemental-Power-Ltd/EPOCH?tab=readme-ov-file#epoch-elemental-power-optimiser-with-clean-heat). 
+This walkthrough assumes that you have instances of all the EPOCH services running with no prior site data in the database service. If that is not the case, please read the set-up [Wiki](https://github.com/Elemental-Power-Ltd/EPOCH?tab=readme-ov-file#epoch-elemental-power-optimiser-with-clean-heat). 
 
 This example demonstrates how to use EPOCH for analysis of a single site.
 
