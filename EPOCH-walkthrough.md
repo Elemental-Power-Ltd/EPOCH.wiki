@@ -365,14 +365,16 @@ Add an Energy Storage Element that will sweep through a BESS of various energy a
 * Max = 20 kW
 * Step = 2 kW
 
-For the default cost model, the BESS module CAPEX scales with energy capacity (kWh) and the BESS PCS costs scale with the maximum of the charge or discharge power (kW). EPOCH’s ability to simulate asymmetric BESS charge and discharge parameters can be useful to understand some specialised industrial applications (for example with a constrained grid connection for BESS peak shaving you might want a low charge power and high discharge power).  However, to attribute accurate costs, detailed design and modelling will usually be required to understand the most suitable inverter type and sizing, in combination with the BESS module(s), solar installation and the site electrical AC and DC architecture.
+For the default cost model, the BESS module CAPEX scales with energy capacity (kWh) and the BESS PCS costs scale with the maximum of the charge or discharge power (kW). EPOCH’s ability to simulate asymmetric BESS charge and discharge parameters can be useful to understand some specialised industrial applications (for example with a constrained grid connection for BESS peak shaving you might want a low charge power and high discharge power). However, to attribute accurate costs, detailed design and modelling will usually be required to understand the most suitable inverter type and sizing, in combination with the BESS module(s), solar installation and the site electrical AC and DC architecture.
+
 Battery Mode = “Consume”
 This simple control mode attempts to maximise onsite self-consumption by buffering any time misaligned generation and electrical load and so minimising necessary grid import and export. The economic driver for this is the generally safe assumption that imported electricity costs much more than revenue for exported electricity. 
 An additional experimental algorithm called “Consume Plus” is available which tops up the battery to a certain percentage when the time dependent tariff falls below a much than lower average 24 hour rate, in addition to boosting self-consumption. With “Consume_plus” It is nuanced decision of what percentage threshold to top up because without solar and load forecasting, there can often be an opportunity cost to topping up the battery with cheap energy from the grid from losing out to free surplus energy from onsite renewables later.  The current parameters associated with CONSUME_PLUS are fixed but can be modified in the EPOCH C++ source code.
-Initial Charge 
-Max = 0 kWh
-Min = 0 kWh
-Step = 0 kWh
+
+-Initial Charge 
+* Max = 0 kWh
+* Min = 0 kWh
+* Step = 0 kWh
 The initial charge can also be selected which becomes significant for shorter battery simulations.
 
 <img width="324" height="1454" alt="image" src="https://github.com/user-attachments/assets/679c12e1-5c96-42f6-8d40-f9de9be35be6" />
@@ -404,6 +406,7 @@ A selection of three optimal results in the pareto front are automatically summa
 •	Best Carbon Savings, (total emissions saving against the baseline) 
 •	Best Return on Investment (the reciprocal of payback horizon in years)
 •	Best Cost savings (the highest annual operating cost savings of scenario vs baseline)
+
 Clicking on “More Info” shows the search space. For example for this one site concentrating on solar and BESS the optimiser has intelligently searched through 3.6 million possible combinations of parameters.
  
 <img width="940" height="336" alt="image" src="https://github.com/user-attachments/assets/ffde1d44-e738-4dd3-98a7-81570f4b1751" />
@@ -442,14 +445,14 @@ Rename the task “Community_centre_example_solar_bess_HP_optimisation”
  
 -	Select a Heat Pump element and configure with the following parameters:
 -	Heat power
-o	Min = 10 kWth
-o	Max = 45 kWth
-o	Step = 2 kWth
+* Min = 10 kWth
+* Max = 45 kWth
+* Step = 2 kWth
 The optimiser automatically rejects scenarios where the Heat Pump power is not sufficient to meet 99% of the annual heat load. 
 -	Send temperature 
-o	40 degrees C
-o	40 degrees C
-o	The HP send temperature is redundant in the current version of EPOCH. Instead the heat pump model is weather compensated, meaning the send temperature continually adjusts to the outdoor weather temperature to achieve the most efficient SCOP for a given heating load.
+* 40 degrees C
+* 40 degrees C
+	The HP send temperature is redundant in the current version of EPOCH. Instead the heat pump model is weather compensated, meaning the send temperature continually adjusts to the outdoor weather temperature to achieve the most efficient SCOP for a given heating load.
 -	Age = 0 years – the heat pump is new.
 -	Lifetime = 15 years – a reasonable estimate for the lifetime of an ASHP
 
@@ -464,7 +467,6 @@ o	The HP send temperature is redundant in the current version of EPOCH. Instead 
 In the “Grid” Tile add the additional tariff indexes 1-4. 
  
 <img width="330" height="1366" alt="image" src="https://github.com/user-attachments/assets/81a786b8-9d2b-4e26-899c-d7f059c93d96" />
-
 
 Run the Optimisation. Now we can see the trade-off between emissions and cost is much more acute:
  
@@ -490,5 +492,5 @@ For this scenario, the asset parameters are:
 
 <img width="852" height="711" alt="image" src="https://github.com/user-attachments/assets/25f1e034-5432-480c-a534-f2712b6a85d7" />
 
-It cannot be overstated that the optimal mix of interventions in each solution will be completely different for each building as this depends on degree of matching between load and available generation in each. For example, Battery Energy Storage may be an excellent fit for sites with 24/7 operations, good solar potential but not at others where operations are mostly in daylight hours. Moreover, clearly the assumptions on costs, particularly CAPEX and import tariffs can swing the economic metrics completely. All being equal, we have found optimality to be quite stable between different baseline years – but it is possible to analyse different baseline years provided the underlying consumption data is available.
-In general the most robust business case for local site interventions will be solution that payback within the lifetime of any import/export energy contracts, also within the lifetime of equipment and with a positive NPV balance. From an emissions perspective Scope 1 emissions should be prioritised since Scope 2 emissions will reduce year on year vs the baseline year as the National Generation mix steadily decarbonises.
+It cannot be overstated that the optimal mix of interventions will be completely different for each building as this depends on specific degree of matching between load and available generation in each case. For example, Battery Energy Storage may be an excellent fit for sites with 24/7 operations, good solar potential but not at others where operations are mostly in daylight hours. Moreover, clearly the assumptions on costs, particularly CAPEX and import tariffs can swing the economic metrics completely. All being equal, we have found optimality to be quite stable between different baseline years – seasonal solar yields and load variation between years tend to "come out in the wash"- but it is possible if desired, to analyse different baseline years provided the underlying consumption data is available.
+In general the most robust business case for local site interventions will be any solution that pays back within the lifetime of any import/export energy contract (e.g. long term PPA), also within the lifetime of equipment and with a positive NPV balance. From an emissions perspective Scope 1 emissions should be prioritised since Scope 2 emissions will reduce year on year vs the baseline year as the National Generation mix steadily decarbonises.
