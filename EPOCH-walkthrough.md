@@ -1,4 +1,4 @@
-This walkthrough assumes that you have an instance of all the EPOCH services running with no prior site data in the database service. If that is not the case, please read the set-up Wiki [(url)](https://github.com/Elemental-Power-Ltd/EPOCH?tab=readme-ov-file#epoch-elemental-power-optimiser-with-clean-heat). 
+This walkthrough assumes that you have an instance of all the EPOCH services running with no prior site data in the database service. If that is not the case, please read the set-up [Wiki](https://github.com/Elemental-Power-Ltd/EPOCH?tab=readme-ov-file#epoch-elemental-power-optimiser-with-clean-heat). 
 
 This example demonstrates how to use EPOCH for analysis of a single site.
 
@@ -8,13 +8,13 @@ On the "Generate DataSet" tab, click “Add new” button and add the following 
 
 <img width="940" height="1017" alt="image" src="https://github.com/user-attachments/assets/f606687d-5b84-46e0-9ef5-0761087e4bf1" />
 
-Then click “Add site” button and click "Next" to go to the next stage: 
+Then click “Add site” button and click "Next". 
 
 Click “Select existing” select “Community_centre_example” and click next.
  
 <img width="942" height="577" alt="image" src="https://github.com/user-attachments/assets/450336de-74c4-4199-adaf-83a34edc279d" />
 
-Upload the example gas data by selecting the file from its local folder and then clicking “upload”. We strongly recommend any new meter data is uploaded in exactly [this format](https://github.com/Elemental-Power-Ltd/EPOCH/wiki/Data-Upload-and-Sources).
+Upload the [example gas .csv data](https://github.com/user-attachments/files/25214507/community_centre_gas.csv by selecting the file from its local folder and then clicking “upload”. We strongly recommend any new meter data is uploaded in exactly [this format](https://github.com/Elemental-Power-Ltd/EPOCH/wiki/Data-Upload-and-Sources).
 
 <img width="940" height="530" alt="image" src="https://github.com/user-attachments/assets/34cf4c35-83f9-44e0-910e-733f4062d1eb" />
 
