@@ -93,12 +93,13 @@ Go to the “Sites” tab, select “Community_centre_example” and click on �
 
 Scrolling down on this tab you can inspect all the input data:
 
-•	Solar yield time series for the four input array locations, kWh/kWp,
-•	Five example import tariffs £/kWh varying by timestep:
+• Solar yield time series for the four input array locations, kWh/kWp,
+• Five example import tariffs £/kWh varying by timestep:
  
 <img width="940" height="431" alt="image" src="https://github.com/user-attachments/assets/43bf2f5a-d194-4ba5-b325-9476d14d823a" />
 
-•	Site location air temperature and Grid CO2e intensity over the time period:
+• Site location air temperature,
+• Grid CO2e intensity over the time period:
 
 <img width="940" height="393" alt="image" src="https://github.com/user-attachments/assets/da8a4936-54a5-4d47-b80c-30d3a505c671" />
  
@@ -154,8 +155,8 @@ Since the “Scenario simulation” is exactly the same as the “Baseline simul
 
 <img width="940" height="477" alt="image" src="https://github.com/user-attachments/assets/e699df2b-7a01-4ca2-bbeb-329c9fbf8850" />
 
-This confirms that since no investment or other change has been made, there is no difference against the baseline in terms of financial or carbon metrics. The “Overview” tab presents relative metrics (i.e. scenario compared against baseline) that often you want to optimise a scenario for. 
-It is possible to confirm that baseline is the same as the simulation in the additional tabs that offers further detail on absolute metrics. [SL6.1]
+This confirms that since no investment or other change has been made, there is no difference against the baseline in terms of financial or carbon metrics. The “Overview” tab presents relative metrics (i.e. scenario compared against baseline) that often you want to optimise a scenario for. A full explanation of all EPOCH metrics and their calculation methodology can be found [here](https://github.com/Elemental-Power-Ltd/EPOCH/wiki/EPOCH-Outputs#metrics).
+It is possible to confirm that baseline is the same as the simulation in the additional tabs that offers further detail on absolute metrics.
 On the Electricity tab the scenario metrics are the same as the baseline metrics:
 
 <img width="940" height="372" alt="image" src="https://github.com/user-attachments/assets/d5c0a287-5fa7-47c3-b4dd-aeb31a95af31" />
