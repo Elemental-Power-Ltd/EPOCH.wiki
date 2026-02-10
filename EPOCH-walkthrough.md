@@ -4,16 +4,13 @@ This example demonstrates how to use EPOCH for analysis of a single site.
 
 First you must enter site data.
 
-On the Generate_DataSet tab
-Click “Add new” button and add the following data to form:
+On the "Generate DataSet" tab, click “Add new” button and add the following data to form:
 
 <img width="940" height="1017" alt="image" src="https://github.com/user-attachments/assets/f606687d-5b84-46e0-9ef5-0761087e4bf1" />
 
- 
-Then click “Add site” button 
-Then click Next to go to the next stage: 
+Then click “Add site” button and click "Next" to go to the next stage: 
 
-Click “Select existing” select “Community_centre_example” [SL3.1]and click next 
+Click “Select existing” select “Community_centre_example” and click next.
  
 <img width="942" height="577" alt="image" src="https://github.com/user-attachments/assets/450336de-74c4-4199-adaf-83a34edc279d" />
 
@@ -24,7 +21,6 @@ Upload the example gas data by selecting the file from its local folder and then
 Upload the example electricity data. Note this must be at least for some of the same baseline time period as the gas data.
  
 <img width="940" height="592" alt="image" src="https://github.com/user-attachments/assets/600cf5fc-9515-48dc-959e-20eb598c08a6" />
-
 
 Take good care not to mix up gas and electricity baseline data. This can easily result in data that looks credible for each but gives very erroneous analysis!
 Next, add the solar locations. We recommend free tools such as Open Solar or Easy PV to determine these parameters for your sites.
@@ -253,38 +249,55 @@ Let’s simulate 5 kWp panels at this location which . Fill in the following dat
  
 Select the default cost model and click “Simulate”.
 Now that 5 kWp of solar panels are added there is some CAPEX associated with the scenario (£9.9k).  Since this saves ~£800 a year it takes just under 13 years to pay this investment back.
- 
+
+<img width="940" height="488" alt="image" src="https://github.com/user-attachments/assets/1d00c529-c324-4022-9594-a4e40032da6a" /> 
+
 Looking at the electricity tab, the benefit of the solar panels is clear: 
+
+<img width="940" height="476" alt="image" src="https://github.com/user-attachments/assets/89f6c680-9d82-4563-a827-c3d50470d288" />
  
 •	Only 2,800 kWh of electricity are imported in the scenario vs 5,100 kWh in the baseline
 •	Additionally, 3,200 kWh of electricity are exported.
 
 Looking at the Meter tab, the £800 positive operating balance comprises of £600 avoided import costs and £200 export revenue.
- 
+
+<img width="940" height="415" alt="image" src="https://github.com/user-attachments/assets/f6bd0719-e9d8-4c4c-b6dc-08d6f92fd7d1" />
+
 Clicking on “Show Analysis” and electrical variables for 7 days, we can see that the solar generation in yellow sometimes exceeds the building load, even in January. 
- 
+
+<img width="940" height="417" alt="image" src="https://github.com/user-attachments/assets/c6a6ddec-39d3-4a4c-858c-b027013f8940" />
+
 Next, let’s investigate the impact of Battery storage by adding a battery to the upgrade scenario. 
 Press the “back” back button to set up on new simulation on the “simulate” tab.
 Making sure the 5 KWp solar panels are still part of the scenario, add a Battery Energy Storage system: 
  
+<img width="940" height="754" alt="image" src="https://github.com/user-attachments/assets/e8acd6e1-9664-485c-8151-4a0025345cc9" />
+
 With the following parameters:
  
+<img width="622" height="1320" alt="image" src="https://github.com/user-attachments/assets/d2ef92e8-adf4-42e8-b905-dd3871ae1b94" />
 
 And run the simulation. 
 Adding storage for this site significantly degrades the overall business case. The increased CAPEX leads to a longer payback period, smaller NPV balance and lower ROI. 
+
+<img width="940" height="483" alt="image" src="https://github.com/user-attachments/assets/be7cdcb7-3ff1-4ece-876c-e9263db17592" />
  
 Additionally total carbon savings in this scenario are slightly lower than without the BESS as less electricity is exported. These reduces the level of zero carbon electricity exported from the site that displaces grid mix electricity.
-If we look at 30 days’ worth of simulation in January, we see that the BESS is under-utilised in this scenario. The battery charging and discharging actions are shown in purple. It is worth recalling that we are operating under the baseline of a fixed flat tariff 27p/kWh and a simple self consumption battery control algortihm. Other Tariffs and Battery control algorithms will change the economic payback of the BESS considerably. Additionally the operations at this site and commensurate electricity load are well aligned to daylight hours reducing the economic benefit of battery storage to boost site self consumption,
+If we look at 30 days’ worth of simulation in January, we see that the BESS is under-utilised in this scenario. The battery charging and discharging actions are shown in purple. It is worth recalling that we are operating under the baseline of a fixed flat tariff 27p/kWh and a simple self consumption battery control algortihm. Other Tariffs and Battery control algorithms will change the economic payback of the BESS considerably. Additionally the operations at this site and commensurate electricity load are well aligned to daylight hours reducing the economic benefit of battery storage to boost site self consumption.
 
-  
+<img width="940" height="389" alt="image" src="https://github.com/user-attachments/assets/a712f79b-358d-4d15-8687-696ca3d7f4ad" />
 
 Now let’s use the Optimise tab to find the optimal combination of Solar, BESS and Heat Pumps from an emissions and cost perspective for this site.
 Select the “Optimise” Tab.
+
+<img width="940" height="486" alt="image" src="https://github.com/user-attachments/assets/52e7aa23-f934-4067-984e-86b13276e2b9" />
 
  
 Enter a task name for the Optimisation service: “Community_centre_example_solar_bess_optimisation” and make sure the window of analysis is the same as the baseline data 1/1/2022 – 1/1/2023. Under Objectives select “Total Carbon Savings” and “NPV Balance”. Note there are many objective metrics for which the optimiser can be run, but we believe these two generally give the best balance between Carbon emissions savings and long-term economic gain. 
 Under “Add site”, add Community_centre_example. (More sites can be added as part of an overall portfolio optimisation.)
 Select the drop down for “Community_centre_example” to configure the search space for this site.
+
+<img width="940" height="400" alt="image" src="https://github.com/user-attachments/assets/d12a4469-65dc-41bd-9482-61089b231852" />
  
 At this stage, we will specify which simulation scenarios to run against the baseline. Broadly, this consists of which components to consider and their parameter ranges. 
 -	Retain the building, Grid and Gas Heater elements as they are presently configured. It is important to have these incumbent assets in any scenario otherwise the scenario simulation will not be valid – e.g. no source of heating to supply the heat load leading to a shortfall. 
@@ -295,7 +308,10 @@ o	Maximum capacity = 5
 o	Step = 1
 o	Yield index = 0
 o	Deselect incumbent
- 
+
+<img width="394" height="1086" alt="image" src="https://github.com/user-attachments/assets/771e432e-d483-46ef-bbd5-7122fe0bade6" />
+
+
 -	Add a solar Panel element to search through PV arrays on the Shallow South Roof in sizes of 0-9 kWp in 1 kWp increments
 o	Minimum capacity  = 0 
 o	Maximum capacity = 9
@@ -303,6 +319,7 @@ o	Step = 1
 o	Yield index = 1
 o	Deselect incumbent
 
+<img width="416" height="1116" alt="image" src="https://github.com/user-attachments/assets/7430a6c0-0f8b-4d25-aaaa-b894de864f79" />
  
 
 -	Add a solar Panel element to search through PV arrays on the Steep South Roof in sizes of 0-5 kWp in 1 kWp increments
@@ -311,7 +328,9 @@ o	Maximum capacity = 5
 o	Step = 1
 o	Yield index = 2
 o	Deselect incumbent
- 
+
+<img width="374" height="1078" alt="image" src="https://github.com/user-attachments/assets/e1d97a6a-f8be-4336-936e-c2311a18fd17" />
+
 
 -	Add a solar Panel element to search through PV arrays on the West Roof in sizes of 0-4.5 kWp in 0.5 kWp increments
 o	Minimum capacity  = 0 
@@ -320,6 +339,7 @@ o	Step = 0.5
 o	Yield index = 3
 o	Deselect incumbent
  
+<img width="391" height="1197" alt="image" src="https://github.com/user-attachments/assets/072c3c1e-90b2-4edd-9e04-5f1f97c3c053" />
 
 Add an Energy Storage Element that will sweep through a BESS of various energy and power capacity combinations.
 
@@ -344,44 +364,71 @@ Max = 0 kWh
 Min = 0 kWh
 Step = 0 kWh
 The initial charge can also be selected which becomes significant for shorter battery simulations.
- 
+
+<img width="324" height="1454" alt="image" src="https://github.com/user-attachments/assets/679c12e1-5c96-42f6-8d40-f9de9be35be6" />
+
 Finally make sure the default cost model is selected in the bottom drop down.
- 
+
+<img width="940" height="155" alt="image" src="https://github.com/user-attachments/assets/514afeea-e9ea-47de-8463-ad3f0817934d" />
+
 With the search space configured, it’s time to run the optimisation. Click “Run Optimisation” button at the bottom of the page.
  
+<img width="940" height="84" alt="image" src="https://github.com/user-attachments/assets/e492ae2c-d7f9-4806-8756-237d822c7509" />
 
- and then you should be taken to the “Results” tab. Initially you will see this as the optimisation service considers the necessary scenarios in the search space. Your named task should be at the top of the queue followed by any previous tasks.
+and then you should be taken to the “Results” tab. Initially you will see this as the optimisation service considers the necessary scenarios in the search space. Your named task should be at the top of the queue followed by any previous tasks.
+
+<img width="940" height="344" alt="image" src="https://github.com/user-attachments/assets/b1ff3433-14fc-41f0-997c-340ec4885717" />
  
 When the optimisation is complete you will see this:
- 
+
+<img width="940" height="182" alt="image" src="https://github.com/user-attachments/assets/00c1306c-401e-4bcc-b472-de5c926c695d" />
+
 Click on the right hand arrow under number of results to see your results. 
+
+<img width="940" height="197" alt="image" src="https://github.com/user-attachments/assets/0c1a1d3d-0e7f-4e4b-ab5c-9f95ed46123a" />
  
 A selection of three optimal results in the pareto front are automatically summarised:
- 
+
+<img width="940" height="767" alt="image" src="https://github.com/user-attachments/assets/8e374c8e-97a0-4fb1-a212-d7d81a702526" />
+
 •	Best Carbon Savings, (total emissions saving against the baseline) 
 •	Best Return on Investment (the reciprocal of payback horizon in years)
 •	Best Cost savings (the highest annual operating cost savings of scenario vs baseline)
 Clicking on “More Info” shows the search space. For example for this one site concentrating on solar and BESS the optimiser has intelligently searched through 3.6 million possible combinations of parameters.
  
+<img width="940" height="336" alt="image" src="https://github.com/user-attachments/assets/ffde1d44-e738-4dd3-98a7-81570f4b1751" />
 
 It is important to appreciate that when optimising for more than one objective, a trade-off is necessary. The user must decide which scenario has the most favourable trade off. 
 Clicking on “View all results” shows different ways in which this trade off can be effectively balanced. Formally this is called a Pareto Front, solutions for which no one objectives can be further improved without degrading the other.
+
+<img width="936" height="1454" alt="image" src="https://github.com/user-attachments/assets/a0e5e47c-0a43-4423-a658-fd7872e23526" />
  
 Each solution scenario can be re-run as a simulation for and then independently analysed further. Click on the right-hand arrow under the first solution, 
  
+<img width="940" height="399" alt="image" src="https://github.com/user-attachments/assets/bf390932-23e0-4ef3-a237-aa97d3aad25f" />
+
 then scroll to the bottom to “Site Results” and the “i” button under the solution column.
  
+<img width="940" height="172" alt="image" src="https://github.com/user-attachments/assets/5800e3fd-2acd-40ca-9fe2-0ecca565ed60" />
+
 This will present more information about that scenario as also seen in the simulation tab.
- 
+
+<img width="940" height="736" alt="image" src="https://github.com/user-attachments/assets/6b05c2ad-cb87-455a-a4d4-63b6c1bdf01b" />
+
 From here, the .json that defines the specific scenario simulation can be downloaded “Download Taskdata”. This is useful if you want to run this individual simulation again in the “Simulate” tab.
 Additionally “Analyse Results” will run the simulation again.
 Clicking on “Show Analysis” will show the yearly timeseries of energy volumes in a stacked bar chart. Additionally various line plots can be produced here for any time window and up to simulation variables compared in each pane. Finally the complete underlying timeseries data for the scenario can be downloaded in .CSV format via the “Download CSV” button at the bottom of the page.
+
+<img width="940" height="341" alt="image" src="https://github.com/user-attachments/assets/f37f7172-7e69-4476-a104-cefd0c8bc7fa" />
  
 Next, let’s explore the optimum Heat Pump within this search space, considering tariffs and fabric options. Electrification of heat is the only way to reduce onsite scope 1 emissions but is economically challenging due to the high CAPEX and the cost of electricity vs gas.
  Heading back to “Optimise” tab, make the following changes to the search space configuration:
 Rename the task “Community_centre_example_solar_bess_HP_optimisation”
 -	Deselect the Gas Heater. (Most net zero funding does not permit any incumbent fossil fuel heating so we don’t want any gas heating to be considered as part of the search space. That said, different combinations of hybridised gas & ASHP systems may be considered if this is left selected.)
 -	Under “Settings” select “Use Boiler Upgrade Scheme” (this automatically discounts the HP CAPEX by £7500 in line with the present government grant)
+
+<img width="940" height="622" alt="image" src="https://github.com/user-attachments/assets/21768455-b050-425c-86f9-44ee5575b5c0" />
+
  
 -	Select a Heat Pump element and configure with the following parameters:
 -	Heat power
@@ -395,35 +442,43 @@ o	40 degrees C
 o	The HP send temperature is redundant in the current version of EPOCH. Instead the heat pump model is weather compensated, meaning the send temperature continually adjusts to the outdoor weather temperature to achieve the most efficient SCOP for a given heating load.
 -	Age = 0 years – the heat pump is new.
 -	Lifetime = 15 years – a reasonable estimate for the lifetime of an ASHP
- 
+
+<img width="457" height="1454" alt="image" src="https://github.com/user-attachments/assets/ba57858c-1a6e-4037-8915-c25841fa7a36" />
+
 -	In the “Building” tile, add additional fabric intervention indexes to consider 1 – 7.
 -	Add the floor area from this building’s EPC of 226 m2 so that fabric interventions costs may be accurately calculated
 -	Very importantly, make sure the “Incumbent” toggle in the building tile is deselected (otherwise the CAPEX for fabric interventions will no be considered)
  
+<img width="361" height="1321" alt="image" src="https://github.com/user-attachments/assets/ad585d52-e1bb-4fa8-9830-1e723ab51ce5" />
 
 In the “Grid” Tile add the additional tariff indexes 1-4. 
  
+<img width="330" height="1366" alt="image" src="https://github.com/user-attachments/assets/81a786b8-9d2b-4e26-899c-d7f059c93d96" />
+
 
 Run the Optimisation. Now we can see the trade-off between emissions and cost is much more acute:
  
+<img width="940" height="738" alt="image" src="https://github.com/user-attachments/assets/8593ed11-2a2b-437c-a65a-73b6b8385981" />
 
 Therefore, it is worth considering the full results carefully to find a well-balanced scenario. Click on “View All Results”.
+
+<img width="940" height="796" alt="image" src="https://github.com/user-attachments/assets/579e6c11-0ff4-439f-b61f-b81e74b9ebb5" />
  
 For example, the highlighted scenario achieves reasonably high scope 2 savings with a relatively low payback / high ROI and reasonable CAPEX. Importantly the NPV over 10 years is healthy, and the Carbon Cost is £160/tonne CO2e indicating high eligibility for decarbonisation funding.
  
+<img width="940" height="744" alt="image" src="https://github.com/user-attachments/assets/c67d4846-070e-4cd8-ae31-13a501010b70" />
 
 For this scenario, the asset parameters are:
- 
--	The maximum 9 KWp and 5 kWp on both south roofs. Nothing on the East or West roofs.
+
+<img width="940" height="785" alt="image" src="https://github.com/user-attachments/assets/17460d6d-3b18-4d68-861b-3931168906cd" />
+
+-	The maximum 9 KWp and 5 kWp on both of the south roofs, respectively. No array on the East or West roofs.
 -	A 14 kWth ASHP. That is, the minimum HP required to meet 99% of the scenario annual heat load within 2 KWth.
 -	PPA style tariff at an estimated cost of 18p/kWh
 -	No fabric interventions (for this building and this scenario these are more costly than simply installing a large Heat Pump that is subsidised by the Boiler Upgrade Scheme)
 -	No battery storage as this is not economic in this case (flat tariff and only Consume algorithm considered, operations during daylight hours for this site)
 
-
-
-
-d 
+<img width="852" height="711" alt="image" src="https://github.com/user-attachments/assets/25f1e034-5432-480c-a534-f2712b6a85d7" />
 
 It cannot be overstated that the optimal mix of interventions in each solution will be completely different for each building as this depends on degree of matching between load and available generation in each. For example, Battery Energy Storage may be an excellent fit for sites with 24/7 operations, good solar potential but not at others where operations are mostly in daylight hours. Moreover, clearly the assumptions on costs, particularly CAPEX and import tariffs can swing the economic metrics completely. All being equal, we have found optimality to be quite stable between different baseline years – but it is possible to analyse different baseline years provided the underlying consumption data is available.
 In general the most robust business case for local site interventions will be solution that payback within the lifetime of any import/export energy contracts, also within the lifetime of equipment and with a positive NPV balance. From an emissions perspective Scope 1 emissions should be prioritised since Scope 2 emissions will reduce year on year vs the baseline year as the National Generation mix steadily decarbonises.
