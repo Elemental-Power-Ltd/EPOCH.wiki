@@ -37,8 +37,17 @@ If you are optimising a large portfolio without any portfolio level constraints,
 
 A simple implementation of NSGA-II. Can optimise a single site or a portfolios of sites.
 
-### Separated NSGA-II & Separated NSGA-II x NSGA-II
+### Separated NSGA-II
 
-Reimplements the above 
+Only applicable to portfolio problems.
+Re-implements the above NSGA-II algorithm to optimise each site in the portfolio individually and then recombines the site solutions into portfolio solutions. Portfolio level constraints are only applied as a filter when recombining the solutions, hence, this method does not work well with portfolio level constraints.
+
+### Separated NSGA-II x NSGA-II
+
+Chains the Separated NSGA-II and NSGA-II algorithms in sequence. The Separated NSGA-II solutions are used to initialise the NSGA-II population.
 
 ### Bayesian
+
+Only applicable to portfolio problems with a portfolio level CAPEX upper bound.
+
+Portfolios are separated into multiple sub-portfolios, and the Bayesian optimiser's task is to optimise the distribution of CAPEX across these sub-portfolios. Hence, at each generation, the Bayesian optimiser proposes candidate CAPEX allocations. Each sub-portfolio is then optimised with the NSGA-II algorithm, and solutions are recombined together to generate portfolio solutions.
