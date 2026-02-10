@@ -309,58 +309,62 @@ At this stage, we will specify which simulation scenarios to run against the bas
 -	Retain the building, Grid and Gas Heater elements as they are presently configured. It is important to have these incumbent assets in any scenario otherwise the scenario simulation will not be valid – e.g. no source of heating to supply the heat load leading to a shortfall. 
 -	For now we will not examine the impact of any other tariffs on the business case. 
 -	Select the small plus sign (add item) to add a solar Panel element to the search space, so that PV arrays on the East Roof in sizes of 0-5 kWp in 1 kWp increments will be considered.
-o	Minimum capacity  = 0 
-o	Maximum capacity = 5
-o	Step = 1
-o	Yield index = 0
-o	Deselect incumbent
+
+* 	Minimum capacity  = 0 
+* 	Maximum capacity = 5
+* 	Step = 1
+* 	Yield index = 0
+* 	Deselect incumbent
 
 <img width="394" height="1086" alt="image" src="https://github.com/user-attachments/assets/771e432e-d483-46ef-bbd5-7122fe0bade6" />
 
 
 -	Add a solar Panel element to search through PV arrays on the Shallow South Roof in sizes of 0-9 kWp in 1 kWp increments
-o	Minimum capacity  = 0 
-o	Maximum capacity = 9
-o	Step = 1
-o	Yield index = 1
-o	Deselect incumbent
+* 	Minimum capacity  = 0 
+* 	Maximum capacity = 9
+*	Step = 1
+* 	Yield index = 1
+* 	Deselect incumbent
 
 <img width="416" height="1116" alt="image" src="https://github.com/user-attachments/assets/7430a6c0-0f8b-4d25-aaaa-b894de864f79" />
  
 
 -	Add a solar Panel element to search through PV arrays on the Steep South Roof in sizes of 0-5 kWp in 1 kWp increments
-o	Minimum capacity  = 0 
-o	Maximum capacity = 5
-o	Step = 1
-o	Yield index = 2
-o	Deselect incumbent
+* 	Minimum capacity  = 0 
+* 	Maximum capacity = 5
+* 	Step = 1
+* 	Yield index = 2
+* 	Deselect incumbent
 
 <img width="374" height="1078" alt="image" src="https://github.com/user-attachments/assets/e1d97a6a-f8be-4336-936e-c2311a18fd17" />
 
 
 -	Add a solar Panel element to search through PV arrays on the West Roof in sizes of 0-4.5 kWp in 0.5 kWp increments
-o	Minimum capacity  = 0 
-o	Maximum capacity = 4.5
-o	Step = 0.5
-o	Yield index = 3
-o	Deselect incumbent
+* 	Minimum capacity  = 0 
+* 	Maximum capacity = 4.5
+* 	Step = 0.5
+* 	Yield index = 3
+* 	Deselect incumbent
  
 <img width="391" height="1197" alt="image" src="https://github.com/user-attachments/assets/072c3c1e-90b2-4edd-9e04-5f1f97c3c053" />
 
 Add an Energy Storage Element that will sweep through a BESS of various energy and power capacity combinations.
 
-Capacity 
-Min = 2 kWh
-Max = 20 kWh
-Step = 2 kWh
-Charge Power
-	Min = 2 kW
-	Max = 20 kW
-	Step = 2 kW
-Discharge Power
-	Min = 2 kW
-	Max = 20 kW
-	Step = 2 kW
+- Capacity 
+* Min = 2 kWh
+* Max = 20 kWh
+* Step = 2 kWh
+
+- Charge Power
+* Min = 2 kW
+* Max = 20 kW
+* Step = 2 kW
+
+-Discharge Power
+* Min = 2 kW
+* Max = 20 kW
+* Step = 2 kW
+
 For the default cost model, the BESS module CAPEX scales with energy capacity (kWh) and the BESS PCS costs scale with the maximum of the charge or discharge power (kW). EPOCH’s ability to simulate asymmetric BESS charge and discharge parameters can be useful to understand some specialised industrial applications (for example with a constrained grid connection for BESS peak shaving you might want a low charge power and high discharge power).  However, to attribute accurate costs, detailed design and modelling will usually be required to understand the most suitable inverter type and sizing, in combination with the BESS module(s), solar installation and the site electrical AC and DC architecture.
 Battery Mode = “Consume”
 This simple control mode attempts to maximise onsite self-consumption by buffering any time misaligned generation and electrical load and so minimising necessary grid import and export. The economic driver for this is the generally safe assumption that imported electricity costs much more than revenue for exported electricity. 
