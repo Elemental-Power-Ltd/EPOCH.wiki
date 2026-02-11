@@ -65,7 +65,7 @@ The combinations to consider are set in the next step. Options should only be se
 Select: 
 •	Cavity Wall Insulation (Full Fill)
 •	Insulation to Ceiling Void
-•	Replacement Internal Windows 
+•	Replacement External Windows 
 
 <img width="654" height="752" alt="image" src="https://github.com/user-attachments/assets/a6ae791a-321b-4ead-9b7f-a0e380fb5abe" />
 
