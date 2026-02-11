@@ -2,6 +2,9 @@ This walkthrough assumes that you have instances of all the EPOCH services runni
 
 This example demonstrates how to use EPOCH for analysis of a single site.
 
+# Data Preparation
+## Add Site
+
 First you must enter site data.
 
 On the "Generate DataSet" tab, click “Add new” button and add the following data to form:
@@ -9,6 +12,8 @@ On the "Generate DataSet" tab, click “Add new” button and add the following 
 <img width="940" height="1017" alt="image" src="https://github.com/user-attachments/assets/f606687d-5b84-46e0-9ef5-0761087e4bf1" />
 
 Then click “Add site” button and click "Next". 
+
+## Upload Meter Data
 
 Click “Select existing” select “Community_centre_example” and click next.
  
@@ -24,6 +29,9 @@ Note this must be at least for some of the same baseline time period as the gas 
 <img width="940" height="592" alt="image" src="https://github.com/user-attachments/assets/600cf5fc-9515-48dc-959e-20eb598c08a6" />
 
 Take good care not to mix up gas and electricity baseline data. This can easily result in data that looks credible for each but gives very erroneous analysis!
+
+## Add Solar Locations
+
 Next, add the solar locations. We recommend free tools such as Open Solar or Easy PV to determine these parameters for your sites.
 Data for “West roof”:
 
@@ -43,6 +51,8 @@ Data for “East Roof”:
  
 <img width="940" height="776" alt="image" src="https://github.com/user-attachments/assets/6846f25d-2e27-4760-9886-4b6aff55c7b4" />
  
+## Configure Site Baseline
+
 Next configure the site baseline parameters as below:
 
 <img width="880" height="1415" alt="image" src="https://github.com/user-attachments/assets/14563a93-597e-4e41-aba1-7b6f7b51e342" />
@@ -50,6 +60,8 @@ Next configure the site baseline parameters as below:
 Be sure to toggle on “incumbent” in all of the baseline assets, as this tells the EPOCH simulator that the baseline equipment has already been paid for and installed. For simplicity, in this example, we assume that the incumbent equipment is new, (that is, age 0 years), but at real sites it is essential to understand the age and lifetime of existing equipment for accurate NPV calculations. The NPV calculation accounts for like-for-like replacement cost at the end of lifetime where the lifetime falls within the NPV time horizon, or the residual value if the lifetime is beyond the time horizon. This includes equipment in the baseline. To exemplify: it is important to account for the fact that even in the baseline case you must replace a gas boiler with like-for-like at the end of its lifetime to continue business as usual.
 Alternatively, you can upload the .json file with all the baseline parameters described. Note that baseline parameters can also be downloaded as a human readable .json file.
 Be sure to click “add site baseline” before clicking next. 
+
+## Upload PHPP and set feasible interventions
 
 Finally, there is the option to upload the PHPP (Passive House Planning Package) Excel file for this site. Note that your PHPP file name must not have spaces – only underscores. Currently PHPP 10.3 is supported, but you must own a license to use this proprietary tool, this can be purchased from the Passive House Institute https://passivehouse.com/en/home/planning-tools/.
 
@@ -73,6 +85,8 @@ Select:
 
 And click “Set Interventions”
 
+## Generate Dataset
+
 Now “Generate Dataset” for a year’s worth of baseline data in 2022 as shown:
 
 <img width="940" height="730" alt="image" src="https://github.com/user-attachments/assets/9ea1ee35-1dab-49ee-9a84-c5d42d8ac349" />
@@ -85,6 +99,7 @@ Once the queue is empty the GUI will look like this again:
 
 <img width="940" height="806" alt="image" src="https://github.com/user-attachments/assets/66e5ef39-051f-495e-8a88-5f577ab6edf3" />
 
+## View Site Data
 
 Next, verify that there is site data associated with this site in the database. If the Generate Dataset process is run again with new data on the same baseline period, the latest data will supersede the old data in the database. 
 Go to the “Sites” tab, select “Community_centre_example” and click on “view site data”. Different windows of data are available. For example, this is 7 days’ worth of half-hourly data.
@@ -119,6 +134,8 @@ In each case, the relevant .json data can be accessed by clicking the curly brac
 
 The “Bundle_id” is useful for adding/modifying the bundle baseline data through the GUI API.
 
+## Defining a Cost Model
+
 Our baseline data is almost complete and ready to run simulations. However, the final initialisation step we need to understand cost modelling to allow for calculation of the CAPEX and OPEX of the baselines and scenarios.
 Go to the “Costs tab” and from the “Create New Model” pane select “New Cost Model”
 
@@ -138,6 +155,7 @@ You should now be able to see this model in the “Edit Cost Model” pane.
 
 <img width="940" height="355" alt="image" src="https://github.com/user-attachments/assets/236533c0-c950-4ca5-a4d2-334366ed93ab" />
 
+# Running Simulations
 
 Now you should have all the required data to begin running simulations and optimisations. 
 Run a single scenario Simulation by going to the “Simulate” tab. Select the site and click next.
@@ -290,6 +308,8 @@ Additionally total carbon savings in this scenario are slightly lower than witho
 If we look at 30 days’ worth of simulation in January, we see that the BESS is under-utilised in this scenario. The battery charging and discharging actions are shown in purple. It is worth recalling that we are operating under the baseline of a fixed flat tariff 27p/kWh and a simple self consumption battery control algortihm. Other tariffs and battery control algorithms will change the economic payback of the BESS considerably. Additionally the operations at this site and commensurate electricity load are well aligned to daylight hours reducing the economic benefit of battery storage to boost site self consumption.
 
 <img width="940" height="389" alt="image" src="https://github.com/user-attachments/assets/a712f79b-358d-4d15-8687-696ca3d7f4ad" />
+
+# Optimising
 
 Now let’s use the Optimise tab to find the optimal combination of Solar, BESS and Heat Pumps from an emissions and cost perspective for this site.
 Select the “Optimise” Tab.
