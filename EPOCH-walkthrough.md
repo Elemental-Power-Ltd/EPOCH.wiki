@@ -467,13 +467,13 @@ The optimiser automatically rejects scenarios where the Heat Pump power is not s
 
 -	In the “Building” tile, add additional fabric intervention indexes to consider 1 – 7.
 -	Add the floor area from this building’s EPC of 226 m2 so that fabric interventions costs may be accurately calculated
--	Very importantly, make sure the “Incumbent” toggle in the building tile is deselected (otherwise the CAPEX for fabric interventions will no be considered)
+-	**Very importantly**, make sure the “Incumbent” toggle in the building tile is **deselected** (otherwise the CAPEX for fabric interventions will not be considered)
  
 <img width="361" height="1321" alt="image" src="https://github.com/user-attachments/assets/ad585d52-e1bb-4fa8-9830-1e723ab51ce5" />
 
-In the “Grid” Tile add the additional tariff indexes 1-4. 
+In the “Grid” Tile add the additional tariff indexes 1-3. 
  
-<img width="330" height="1366" alt="image" src="https://github.com/user-attachments/assets/81a786b8-9d2b-4e26-899c-d7f059c93d96" />
+<img width="156" height="823" alt="image" src="https://github.com/user-attachments/assets/f9e2ac89-4814-44ba-82b3-569b04ac5d25" />
 
 Run the Optimisation. Now we can see the trade-off between emissions and cost is much more acute:
  
