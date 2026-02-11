@@ -35,6 +35,18 @@ The following docker commands are useful starting points
 - `docker logs $container_id` see the logs for a given service
 
 
+### Docker secrets mounting
+
+Secrets are mounted when you first run `docker compose up`. For legacy reasons, docker will create an empty directory for any secrets that are not present. If you ever try to replace one of these directories with a file afterwards you will see a cryptic error like this:
+
+` Are you trying to mount a directory onto a file (or vice-versa)? Check if the specified host path exists and is the expected type`
+
+Equally, if you try to remove a secret to fallback to the default value, you will see an error like this:
+
+`Error response from daemon: invalid mount config for type "bind": bind source path does not exist`
+
+In both instances, you will need to remove the mounts before you can continue. The easiest way to do this is to force docker to recreate the data container by starting the services with `docker compose up --force-recreate`
+
 ## How do I
 
 ### Delete the database and create a clean instance?
