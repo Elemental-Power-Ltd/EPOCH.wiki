@@ -19,7 +19,7 @@ Upload the [example gas .csv data](https://github.com/user-attachments/files/252
 <img width="940" height="530" alt="image" src="https://github.com/user-attachments/assets/34cf4c35-83f9-44e0-910e-733f4062d1eb" />
 
 Upload the [example electricity .csv data](https://github.com/user-attachments/files/25214564/community_centre_elec.csv).
-Note this must be at least for some of the same baseline time period as the gas data.
+Note this must be at least for some of the same baseline time period as the gas data, with the period of overlap a whole calendar year.
  
 <img width="940" height="592" alt="image" src="https://github.com/user-attachments/assets/600cf5fc-9515-48dc-959e-20eb598c08a6" />
 
@@ -43,11 +43,11 @@ Data for “East Roof”:
  
 <img width="940" height="776" alt="image" src="https://github.com/user-attachments/assets/6846f25d-2e27-4760-9886-4b6aff55c7b4" />
  
-Next configure the Site baseline parameters as below:
+Next configure the site baseline parameters as below:
 
 <img width="880" height="1415" alt="image" src="https://github.com/user-attachments/assets/14563a93-597e-4e41-aba1-7b6f7b51e342" />
 
-Be sure to toggle on “incumbent” in all of the baseline assets, as this tells the EPOCH simulator that the baseline equipment has already been paid for and installed. For simplicity, in this example, we are assume that the incumbent equipment is new, (that is, age 0 years), but at real sites it is essential understand the age and lifetime of existing equipment for accurate NPV calculations. The NPV calculation accounts for like-for-like replacement cost at the end of lifetime where the lifetime falls within the NPV time horizon, or the residual value if the lifetime is beyond the time horizon. This includes equipment in the baseline. To exemplify: it is important to account for the fact that even in the baseline case you must replace a gas boiler with like-for-like at the end of its lifetime to continue business as usual.
+Be sure to toggle on “incumbent” in all of the baseline assets, as this tells the EPOCH simulator that the baseline equipment has already been paid for and installed. For simplicity, in this example, we assume that the incumbent equipment is new, (that is, age 0 years), but at real sites it is essential to understand the age and lifetime of existing equipment for accurate NPV calculations. The NPV calculation accounts for like-for-like replacement cost at the end of lifetime where the lifetime falls within the NPV time horizon, or the residual value if the lifetime is beyond the time horizon. This includes equipment in the baseline. To exemplify: it is important to account for the fact that even in the baseline case you must replace a gas boiler with like-for-like at the end of its lifetime to continue business as usual.
 Alternatively, you can upload the .json file with all the baseline parameters described. Note that baseline parameters can also be downloaded as a human readable .json file.
 Be sure to click “add site baseline” before clicking next. 
 
