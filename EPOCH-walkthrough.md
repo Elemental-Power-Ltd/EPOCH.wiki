@@ -232,18 +232,18 @@ Going back to the Simulate tab, in the “Grid” card, change “Tariff Index�
  
 <img width="807" height="704" alt="image" src="https://github.com/user-attachments/assets/2e393ffc-8bef-45e7-8717-564efd0dc25d" />
 
-Reselect the default cost model and click “Simulate”. This will run a scenario with the Agile tariff index against the baseline. 
-In the Overview Tab, we begin to see some interesting metrics. Whilst there is no CAPEX associated with this scenario, we are now saving money, due to the reduced cost of imported electricity against the baseline. Therefore the “Operating Balance” is positive £500 and the NPV balance is also positive because the scenario is more economically favourable than the baseline.
+Reselect the default cost model and click “Simulate”. This will run a scenario with the PPA tariff index against the baseline. 
+In the Overview Tab, we begin to see some interesting metrics. Whilst there is no CAPEX associated with this scenario, we are now saving money, due to the reduced cost of imported electricity against the baseline. Therefore the “Operating Balance” is positive £400 and the NPV balance is also positive because the scenario is more economically favourable than the baseline.
  
-<img width="940" height="399" alt="image" src="https://github.com/user-attachments/assets/52e40667-17ba-4d50-aad8-936a382d450e" />
+<img width="990" height="484" alt="image" src="https://github.com/user-attachments/assets/61f79c32-5007-450e-a342-1265b8d9045d" />
 
-In the meter tab, the change in import cost is reflected in a £500 annual saving in Operating Costs.
+In the meter tab, the change in import cost is reflected in a £400 annual saving in Operating Costs.
 
-<img width="940" height="291" alt="image" src="https://github.com/user-attachments/assets/20ccef6c-ea26-4c0b-b132-e1b5ea141d17" />
+<img width="981" height="412" alt="image" src="https://github.com/user-attachments/assets/bb514053-f382-4adf-bbc0-0d3ff010e4b6" />
 
-And this saving translates to a NPV Balance of £5,500 (that is, (-42800) -  (-48,300)). In other words, the economic outlook over 10 years (cash basis, 0% discount rate) of the scenario is better than the baseline. 
+And this saving translates to a NPV Balance of £4,100 (that is, (-44,400) -  (-48,300)). In other words, the economic outlook over 10 years (cash basis, 0% discount rate) of the scenario is better than the baseline. 
 
-<img width="940" height="361" alt="image" src="https://github.com/user-attachments/assets/c5f644e3-9226-49c4-8737-5eda2a6fe3d3" />
+<img width="975" height="475" alt="image" src="https://github.com/user-attachments/assets/a45c9f61-42d3-45c1-bff8-b49dff723e40" />
 
 Next let’s simulate installing some solar panels against the baseline. Click the “back” button and change the tariff index back to zero. Click the solar panels icon at the top of the GUI such that a Solar Panel card appears below. 
  
