@@ -51,7 +51,7 @@ Be sure to toggle on “incumbent” in all of the baseline assets, as this tell
 Alternatively, you can upload the .json file with all the baseline parameters described. Note that baseline parameters can also be downloaded as a human readable .json file.
 Be sure to click “add site baseline” before clicking next. 
 
-Finally, there is the option upload the PHPP (Passive House Planning Package) Excel file for this site. Note that your PHPP file name must not have spaces – only underscores. Currently PHPP 10.3 is supported, but you must own a license to use this proprietary tool, this can be purchased from the Passive House Institute https://passivehouse.com/en/home/planning-tools/.
+Finally, there is the option to upload the PHPP (Passive House Planning Package) Excel file for this site. Note that your PHPP file name must not have spaces – only underscores. Currently PHPP 10.3 is supported, but you must own a license to use this proprietary tool, this can be purchased from the Passive House Institute https://passivehouse.com/en/home/planning-tools/.
 
 <img width="940" height="464" alt="image" src="https://github.com/user-attachments/assets/88ae0614-9611-4d01-85a8-98a2b26bf6ce" />
 
