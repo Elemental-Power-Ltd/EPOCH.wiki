@@ -406,7 +406,7 @@ Click on the right hand arrow under number of results to see your results.
  
 A selection of three optimal results in the Pareto front are automatically summarised:
 
-<img width="940" height="767" alt="image" src="https://github.com/user-attachments/assets/8e374c8e-97a0-4fb1-a212-d7d81a702526" />
+<img width="985" height="828" alt="image" src="https://github.com/user-attachments/assets/4df8a299-6272-4eef-92c5-14206c710c9a" />
 
 •	Best Carbon Savings, (total emissions saving against the baseline) 
 •	Best Return on Investment (the reciprocal of scenario payback horizon in years)
@@ -419,8 +419,8 @@ Clicking on “More Info” shows the search space. For example, for this one si
 It is important to appreciate that when optimising for more than one objective, a trade-off is necessary. The user must decide which scenario has the most favourable trade off. 
 Clicking on “View all results” shows different ways in which this trade off can be effectively balanced. Formally this is called a Pareto Front, solutions for which no one objective metric can be further improved without degrading the other(s).
 
-<img width="936" height="1454" alt="image" src="https://github.com/user-attachments/assets/a0e5e47c-0a43-4423-a658-fd7872e23526" />
- 
+<img width="591" height="889" alt="image" src="https://github.com/user-attachments/assets/517d3cd8-6ce8-45f4-961e-cfef15117b14" />
+
 Each solution scenario can be re-run as a simulation for and then independently analysed further. Click on the right-hand arrow under the first solution, 
  
 <img width="940" height="399" alt="image" src="https://github.com/user-attachments/assets/bf390932-23e0-4ef3-a237-aa97d3aad25f" />
