@@ -316,7 +316,8 @@ At this stage, we will specify which simulation scenarios to run against the bas
 -	For now we will not examine the impact of any other tariffs on the business case. 
 -	Select the small plus sign (add item) to add a solar Panel element to the search space, so that PV arrays on the East Roof in sizes of 0-5 kWp in 1 kWp increments will be considered.
 
-* 	Minimum capacity  = 0 
+* 	Delesect Mandatory Component (we want to give the optimiser the option of not placing any panels at this location)
+*       Minimum capacity  = 0 
 * 	Maximum capacity = 5
 * 	Step = 1
 * 	Yield index = 0
@@ -326,6 +327,7 @@ At this stage, we will specify which simulation scenarios to run against the bas
 
 
 -	Add a solar Panel element to search through PV arrays on the Shallow South Roof in sizes of 0-9 kWp in 1 kWp increments
+* 	Delesect Mandatory Component
 * 	Minimum capacity  = 0 
 * 	Maximum capacity = 9
 *	Step = 1
@@ -336,6 +338,7 @@ At this stage, we will specify which simulation scenarios to run against the bas
  
 
 -	Add a solar Panel element to search through PV arrays on the Steep South Roof in sizes of 0-5 kWp in 1 kWp increments
+* 	Delesect Mandatory Component
 * 	Minimum capacity  = 0 
 * 	Maximum capacity = 5
 * 	Step = 1
@@ -345,6 +348,7 @@ At this stage, we will specify which simulation scenarios to run against the bas
 <img width="374" height="1078" alt="image" src="https://github.com/user-attachments/assets/e1d97a6a-f8be-4336-936e-c2311a18fd17" />
 
 -	Add a solar Panel element to search through PV arrays on the West Roof in sizes of 0-4.5 kWp in 0.5 kWp increments
+* 	Delesect Mandatory Component
 * 	Minimum capacity  = 0 
 * 	Maximum capacity = 4.5
 * 	Step = 0.5
