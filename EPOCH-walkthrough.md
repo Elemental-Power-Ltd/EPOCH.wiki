@@ -423,11 +423,11 @@ Clicking on “View all results” shows different ways in which this trade off 
 
 Each solution scenario can be re-run as a simulation for and then independently analysed further. Click on the right-hand arrow under the first solution, 
  
-<img width="940" height="399" alt="image" src="https://github.com/user-attachments/assets/bf390932-23e0-4ef3-a237-aa97d3aad25f" />
+<img width="613" height="397" alt="image" src="https://github.com/user-attachments/assets/320e66ad-db22-4827-9a90-ff9a55401809" />
 
 then scroll to the bottom to “Site Results” and the “i” button under the solution column.
  
-<img width="940" height="172" alt="image" src="https://github.com/user-attachments/assets/5800e3fd-2acd-40ca-9fe2-0ecca565ed60" />
+<img width="640" height="122" alt="image" src="https://github.com/user-attachments/assets/6e57803b-b978-4ac5-a18c-5d64d8924e77" />
 
 This will present more information about that scenario as also seen in the simulation tab.
 
@@ -449,6 +449,7 @@ Rename the task “Community_centre_example_solar_bess_HP_optimisation”
 
  
 -	Select a Heat Pump element and configure with the following parameters:
+- Mandatory Component = selected (we only want scenario with Heat Pumps to be considered. With no gas heater available without the Heat Pump there will be a heating shortfall)
 -	Heat power
 * Min = 10 kWth
 * Max = 45 kWth
@@ -460,6 +461,7 @@ The optimiser automatically rejects scenarios where the Heat Pump power is not s
 	The HP send temperature is redundant in the current version of EPOCH. Instead the heat pump model is weather compensated, meaning the send temperature continually adjusts to the outdoor weather temperature to achieve the most efficient SCOP for a given heating load.
 -	Age = 0 years – the heat pump is new.
 -	Lifetime = 15 years – a reasonable estimate for the lifetime of an ASHP
+-       Incumbent = deselected (consider capital costs with this asset.
 
 <img width="457" height="1454" alt="image" src="https://github.com/user-attachments/assets/ba57858c-1a6e-4037-8915-c25841fa7a36" />
 
