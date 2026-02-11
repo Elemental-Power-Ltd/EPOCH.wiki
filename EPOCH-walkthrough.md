@@ -136,7 +136,7 @@ The “Bundle_id” is useful for adding/modifying the bundle baseline data thro
 
 ## Defining a Cost Model
 
-Our baseline data is almost complete and ready to run simulations. However, the final initialisation step we need to understand cost modelling to allow for calculation of the CAPEX and OPEX of the baselines and scenarios.
+Our baseline data is almost complete and ready to run simulations. However, as a final initialisation step we need to perform some cost modelling to allow for calculation of the CAPEX and OPEX of the baselines and scenarios.
 Go to the “Costs tab” and from the “Create New Model” pane select “New Cost Model”
 
 <img width="940" height="323" alt="image" src="https://github.com/user-attachments/assets/31b00abc-190e-4313-aa52-f89f0eee7c69" />
@@ -174,7 +174,7 @@ Since the “Scenario simulation” is exactly the same as the “Baseline simul
 <img width="940" height="477" alt="image" src="https://github.com/user-attachments/assets/e699df2b-7a01-4ca2-bbeb-329c9fbf8850" />
 
 This confirms that since no investment or other change has been made, there is no difference against the baseline in terms of financial or carbon metrics. The “Overview” tab presents relative metrics (i.e. scenario compared against baseline) that you may want to optimise for. A full explanation of all EPOCH metrics and their calculation methodology can be found [here](https://github.com/Elemental-Power-Ltd/EPOCH/wiki/EPOCH-Outputs#metrics).
-It is possible to confirm that baseline is the same as the simulation in the additional tabs that offers further detail on absolute metrics.
+It is possible to confirm that the baseline is the same as the simulation in the additional tabs that offers further detail on absolute metrics.
 On the Electricity tab the scenario metrics are the same as the baseline metrics:
 
 <img width="940" height="372" alt="image" src="https://github.com/user-attachments/assets/d5c0a287-5fa7-47c3-b4dd-aeb31a95af31" />
@@ -225,6 +225,7 @@ As we leave the heating season, later in the year the heat demand reduces.
 <img width="940" height="420" alt="image" src="https://github.com/user-attachments/assets/7d24282e-68bc-44aa-ae1f-f14304380c20" />
 
 Viewing a full year’s worth of baseline data, the heat demand is much reduced over the summer months. As the baseline gas consumption data suggests, there is still significant heating demand in the summer overnight as the air temperature drops, suggesting this building’s heating system thermostat is on a constant setting all year round. 
+
 Next, let’s simulate a scenario making a single change to the import tariff. 
 Recall from the “Sites” tab that the baseline scenario tariff index 0 is fixed at 27p/kWh. 
  
