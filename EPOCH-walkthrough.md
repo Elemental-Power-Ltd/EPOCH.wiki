@@ -51,7 +51,7 @@ Be sure to toggle on “incumbent” in all of the baseline assets, as this tell
 Alternatively, you can upload the .json file with all the baseline parameters described. Note that baseline parameters can also be downloaded as a human readable .json file.
 Be sure to click “add site baseline” before clicking next. 
 
-Finally, there is the option upload the PHPP excel file for this site. Note that your PHPP file name must not have spaces – only underscores. Currently PHPP 10.3 is supported, but you must own a license to use this proprietary tool, this can be purchased from the Passive House Institute https://passivehouse.com/en/home/planning-tools/.
+Finally, there is the option upload the PHPP (Passive House Planning Package) Excel file for this site. Note that your PHPP file name must not have spaces – only underscores. Currently PHPP 10.3 is supported, but you must own a license to use this proprietary tool, this can be purchased from the Passive House Institute https://passivehouse.com/en/home/planning-tools/.
 
 <img width="940" height="464" alt="image" src="https://github.com/user-attachments/assets/88ae0614-9611-4d01-85a8-98a2b26bf6ce" />
 
@@ -59,7 +59,7 @@ For the purposes of this walkthrough example we have created an Excel file:
 [Community_Centre_PHPP_demo.xlsx](https://github.com/user-attachments/files/25214655/Community_Centre_PHPP_demo.xlsx) that parses the relevant data in the same way as the original PHPP excel model. Upload this now.
 
 In the likely event you don’t have a PHPP excel file initially – this step can be skipped and there will be no fabric intervention indexes generated and associated costs.
-The building PHPP (Passive House Planning Package) sets the baseline building fabric performance and must be completed by a qualified surveyor to ensure accurate data. The survey process must also determine which fabric interventions are feasible and compatible with the specific building, both individually and in combination. This allows for calculation of all individual feasible fabric interventions and their compatible combinations. Each combination of fabric intervention leads to a separate reduced thermal load profile calculated from the baseline and commensurate reduction in heat loss. These combinations of feasible interventions are denoted by “fabric intervention” index. CAPEX costs for fabric are currently calculated on square meterage basis and not editable in the cost model.
+The building PHPP sets the baseline building fabric performance and must be completed by a qualified surveyor to ensure accurate data. The survey process must also determine which fabric interventions are feasible and compatible with the specific building, both individually and in combination. This allows for calculation of all individual feasible fabric interventions and their compatible combinations. Each combination of fabric intervention leads to a separate reduced thermal load profile calculated from the baseline and commensurate reduction in heat loss. These combinations of feasible interventions are denoted by “fabric intervention” index. CAPEX costs for fabric are currently calculated on square meterage basis and not editable in the cost model.
 
 The combinations to consider are set in the next step. Options should only be selected in this step if a PHPP survey has been completed and recommended fabric options are available.
 Select: 
