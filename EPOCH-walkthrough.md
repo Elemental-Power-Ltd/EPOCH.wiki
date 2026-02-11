@@ -317,7 +317,7 @@ At this stage, we will specify which simulation scenarios to run against the bas
 -	Select the small plus sign (add item) to add a solar Panel element to the search space, so that PV arrays on the East Roof in sizes of 0-5 kWp in 1 kWp increments will be considered.
 
 * 	Delesect Mandatory Component (we want to give the optimiser the option of not placing any panels at this location)
-*       Minimum capacity  = 0 
+* Minimum capacity = 0 
 * 	Maximum capacity = 5
 * 	Step = 1
 * 	Yield index = 0
@@ -328,7 +328,7 @@ At this stage, we will specify which simulation scenarios to run against the bas
 
 -	Add a solar Panel element to search through PV arrays on the Shallow South Roof in sizes of 0-9 kWp in 1 kWp increments
 * 	Delesect Mandatory Component
-* 	Minimum capacity  = 0 
+* 	Minimum capacity = 0 
 * 	Maximum capacity = 9
 *	Step = 1
 * 	Yield index = 1
