@@ -223,18 +223,14 @@ Recall from the “Sites” tab that the baseline scenario tariff index 0 is fix
  
 <img width="908" height="681" alt="image" src="https://github.com/user-attachments/assets/3fee1fba-94ad-4f93-aa9d-69bc826cc865" />
 
-When we add in an Agile style tariff linked to the wholesale market (tariff index 1) we see that on average for this day it is lower cost than the fixed tariff.
+We will add in a PPA style tariff linked to a long term contract with a renewable generator (tariff index 3) at 18p/kWh.
 
-<img width="909" height="808" alt="image" src="https://github.com/user-attachments/assets/32d219a8-9591-41be-b8dd-1a1f78197bc4" />
-
-In fact, if we plot over the first 90 days which shows the daily averages, we see that the Agile tariff is almost always cheaper overall than the fixed tariff.
-
-<img width="902" height="739" alt="image" src="https://github.com/user-attachments/assets/09e1b0a4-bbbc-4168-b76f-4a311b8b3614" />
+<img width="839" height="452" alt="image" src="https://github.com/user-attachments/assets/e09e9ef1-e1d9-4ede-af8e-da8d933e63de" />
 
 Let’s try running a simulation scenario where we change the import tariff.
-Going back to the Simulate tab, in the “Grid” card, change “Tariff Index” from 0 to 1. 
+Going back to the Simulate tab, in the “Grid” card, change “Tariff Index” from 0 to 3. 
  
-<img width="940" height="619" alt="image" src="https://github.com/user-attachments/assets/9dc0f2c2-2b58-4d13-a626-47b06d85a07e" />
+<img width="807" height="704" alt="image" src="https://github.com/user-attachments/assets/2e393ffc-8bef-45e7-8717-564efd0dc25d" />
 
 Reselect the default cost model and click “Simulate”. This will run a scenario with the Agile tariff index against the baseline. 
 In the Overview Tab, we begin to see some interesting metrics. Whilst there is no CAPEX associated with this scenario, we are now saving money, due to the reduced cost of imported electricity against the baseline. Therefore the “Operating Balance” is positive £500 and the NPV balance is also positive because the scenario is more economically favourable than the baseline.
