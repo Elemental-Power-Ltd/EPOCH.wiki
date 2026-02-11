@@ -63,9 +63,10 @@ The building PHPP sets the baseline building fabric performance and must be comp
 
 The combinations to consider are set in the next step. Options should only be selected in this step if a PHPP survey has been completed and recommended fabric options are available.
 Select: 
-•	Cavity Wall Insulation (Full Fill)
-•	Insulation to Ceiling Void
-•	Replacement External Windows 
+
+* 	Cavity Wall Insulation (Full Fill)
+* 	Insulation to Ceiling Void
+* 	Replacement External Windows 
 
 <img width="654" height="752" alt="image" src="https://github.com/user-attachments/assets/a6ae791a-321b-4ead-9b7f-a0e380fb5abe" />
 
