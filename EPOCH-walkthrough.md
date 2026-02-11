@@ -7,7 +7,7 @@ This example demonstrates how to use EPOCH for analysis of a single site.
 
 First you must enter site data.
 
-On the "Generate DataSet" tab, click “Add new” button and add the following data to form:
+On the "Generate Dataset" tab, click “Add new” button and add the following data to form:
 
 <img width="940" height="1017" alt="image" src="https://github.com/user-attachments/assets/f606687d-5b84-46e0-9ef5-0761087e4bf1" />
 
@@ -306,7 +306,7 @@ Adding storage for this site significantly degrades the overall business case. T
 <img width="940" height="483" alt="image" src="https://github.com/user-attachments/assets/be7cdcb7-3ff1-4ece-876c-e9263db17592" />
  
 Additionally total carbon savings in this scenario are slightly lower than without the BESS as less electricity is exported. These reduce the level of zero carbon electricity exported from the site that displaces grid mix electricity.
-If we look at 30 days’ worth of simulation in January, we see that the BESS is under-utilised in this scenario. The battery charging and discharging actions are shown in purple. It is worth recalling that we are operating under the baseline of a fixed flat tariff 27p/kWh and a simple self consumption battery control algortihm. Other tariffs and battery control algorithms will change the economic payback of the BESS considerably. Additionally the operations at this site and commensurate electricity load are well aligned to daylight hours reducing the economic benefit of battery storage to boost site self consumption.
+If we look at 30 days’ worth of simulation in January, we see that the BESS is under-utilised in this scenario. The battery charging and discharging actions are shown in purple. It is worth recalling that we are operating under the baseline of a fixed flat tariff 27p/kWh and a simple self consumption battery control algorithm. Other tariffs and battery control algorithms will change the economic payback of the BESS considerably. Additionally the operations at this site and commensurate electricity load are well aligned to daylight hours reducing the economic benefit of battery storage to boost site self consumption.
 
 <img width="940" height="389" alt="image" src="https://github.com/user-attachments/assets/a712f79b-358d-4d15-8687-696ca3d7f4ad" />
 
