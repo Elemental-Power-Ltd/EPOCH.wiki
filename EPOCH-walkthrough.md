@@ -86,7 +86,7 @@ Once the queue is empty the GUI will look like this again:
 <img width="940" height="806" alt="image" src="https://github.com/user-attachments/assets/66e5ef39-051f-495e-8a88-5f577ab6edf3" />
 
 
-Next, verify that there is site data associated with this site in the database. If the Generate Dataset process is run again with new data on the same baseline period the latest data will be supersede the old data in the database. 
+Next, verify that there is site data associated with this site in the database. If the Generate Dataset process is run again with new data on the same baseline period, the latest data will supersede the old data in the database. 
 Go to the “Sites” tab, select “Community_centre_example” and click on “view site data”. Different windows of data are available. For example, this is 7 days’ worth of half-hourly data.
 
 <img width="940" height="843" alt="image" src="https://github.com/user-attachments/assets/629dc1c0-1afa-45cb-aa2e-fb0e025d05ca" />
