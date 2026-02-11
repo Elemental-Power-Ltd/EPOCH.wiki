@@ -110,9 +110,9 @@ Go to the “Sites” tab, select “Community_centre_example” and click on �
 Scrolling down on this tab you can inspect all the input data:
 
 • Solar yield time series for the four input array locations, kWh/kWp,
-• Five example import tariffs £/kWh varying by timestep:
+• Four example import tariffs £/kWh varying by timestep:
  
-<img width="940" height="431" alt="image" src="https://github.com/user-attachments/assets/43bf2f5a-d194-4ba5-b325-9476d14d823a" />
+<img width="1390" height="793" alt="image" src="https://github.com/user-attachments/assets/e929f188-b203-4340-bc3b-388e20cf58c8" />
 
 • Site location air temperature,
 • Grid CO2e intensity over the time period:
@@ -125,8 +125,7 @@ And the components that make up the baseline equipment / assets.
 
 The “Bundle Hints” contain all the relevant data associated with this baseline Data Bundle. Note the indexing convention in each case begins at 0 not 1.
 
-<img width="940" height="849" alt="image" src="https://github.com/user-attachments/assets/5f3469b3-a233-4b55-8b8d-9b4cc02769d3" />
-
+<img width="940" height="826" alt="image" src="https://github.com/user-attachments/assets/f72890ce-8c36-4db9-97d1-1f54eee0bfc5" />
 
 In each case, the relevant .json data can be accessed by clicking the curly braces { } in the top right corner: 
 
@@ -136,24 +135,17 @@ The “Bundle_id” is useful for adding/modifying the bundle baseline data thro
 
 ## Defining a Cost Model
 
-Our baseline data is almost complete and ready to run simulations. However, as a final initialisation step we need to perform some cost modelling to allow for calculation of the CAPEX and OPEX of the baselines and scenarios.
-Go to the “Costs tab” and from the “Create New Model” pane select “New Cost Model”
+Our baseline data is almost complete and ready to run simulations. However, as a final initialisation step we need to perform some cost modelling to allow for calculation of the CAPEX and OPEX of the baselines and scenarios. A “Default Costs Model” is already created, based and in the database based on broad UK market data in 2025. This model can be selected and edited here from the Simulate and Optimise tabs.
+Go to the “Costs tab” and from the “Edit Cost Model” pane select “Default Cost Model”
 
-<img width="940" height="323" alt="image" src="https://github.com/user-attachments/assets/31b00abc-190e-4313-aa52-f89f0eee7c69" />
+<img width="940" height="355" alt="image" src="https://github.com/user-attachments/assets/7a70a608-3c15-44da-a583-709dfa5b8221" />
  
-You will see a screen like that below:
-
-<img width="940" height="339" alt="image" src="https://github.com/user-attachments/assets/7f71877d-7ba8-4a50-b07b-dc8ef7fe6d1e" />
-
 From here, you can adjust the fixed costs and piecewise linear scaling of the different items of plant for both CAPEX (capital / upfront expenditure) and OPEX (annual operational expenditure). For example, clicking on CAPEX and PV panels allows adjustment of the costs for the various aspects PV panel installations. Adjusting the cost model can be useful if you are a local installer and have an accurate idea of what each installation will cost for a customer at a site or you are working closely with an installer. 
  
 <img width="772" height="1258" alt="image" src="https://github.com/user-attachments/assets/2449a0ce-a962-4d54-b47a-e06066aba696" />
 
-Stick to the default costs for this example by simply creating a new model with the existing default parameters. In the “Edit Model” screen, enter “Default_cost_model” and click “Save Cost Model”.
+Stick to the default costs for this example. In the “Edit Model” screen, enter “Default Cost Model” and click “Save Cost Model”.
 Alternatively the default cost model can be selected from the Simulate and Optimise tabs.
-You should now be able to see this model in the “Edit Cost Model” pane.
-
-<img width="940" height="355" alt="image" src="https://github.com/user-attachments/assets/236533c0-c950-4ca5-a4d2-334366ed93ab" />
 
 # Running Simulations
 
