@@ -465,7 +465,7 @@ The optimiser automatically rejects scenarios where the Heat Pump power is not s
 
 <img width="457" height="1454" alt="image" src="https://github.com/user-attachments/assets/ba57858c-1a6e-4037-8915-c25841fa7a36" />
 
--	In the “Building” tile, add additional fabric intervention indexes to consider 1 – 7.
+-	In the “Building” tile, add additional fabric intervention indexes 1 - 7 so that all combinations 0 – 7 are now considered.
 -	Add the floor area from this building’s EPC of 226 m2 so that fabric interventions costs may be accurately calculated
 -	**Very importantly**, make sure the “Incumbent” toggle in the building tile is **deselected** (otherwise the CAPEX for fabric interventions will not be considered)
  
@@ -477,19 +477,19 @@ In the “Grid” Tile add the additional tariff indexes 1-3.
 
 Run the Optimisation. Now we can see the trade-off between emissions and cost is much more acute:
  
-<img width="940" height="738" alt="image" src="https://github.com/user-attachments/assets/8593ed11-2a2b-437c-a65a-73b6b8385981" />
+<img width="820" height="692" alt="image" src="https://github.com/user-attachments/assets/425972bc-b096-4107-a5f1-0dfe349d9544" />
 
 Therefore, it is worth considering the full results carefully to find a well-balanced scenario. Click on “View All Results”.
 
-<img width="940" height="796" alt="image" src="https://github.com/user-attachments/assets/579e6c11-0ff4-439f-b61f-b81e74b9ebb5" />
+<img width="793" height="631" alt="image" src="https://github.com/user-attachments/assets/f38d2935-35d6-4d82-8498-6e976a7a5a9a" />
  
 For example, the highlighted scenario achieves reasonably high scope 2 savings with a relatively low payback / high ROI and reasonable CAPEX. Importantly the NPV balance over 10 years is healthy, and the Carbon Cost is only £160/tonne CO2e indicating high eligibility for decarbonisation funding.
  
-<img width="940" height="744" alt="image" src="https://github.com/user-attachments/assets/c67d4846-070e-4cd8-ae31-13a501010b70" />
+<img width="808" height="631" alt="image" src="https://github.com/user-attachments/assets/8345965d-5084-409d-995f-b508bed54371" />
 
 For this scenario, the asset parameters are:
 
-<img width="940" height="785" alt="image" src="https://github.com/user-attachments/assets/17460d6d-3b18-4d68-861b-3931168906cd" />
+<img width="798" height="638" alt="image" src="https://github.com/user-attachments/assets/fc989be6-c5e4-4792-a0f8-37f9d64548c0" />
 
 -	The maximum 9 KWp and 5 kWp on both of the south roofs, respectively. No array on the East or West roofs.
 -	A 14 kWth ASHP. That is, the minimum HP required to meet 99% of the scenario annual heat load within 2 KWth.
