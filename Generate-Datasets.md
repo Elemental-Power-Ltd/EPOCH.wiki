@@ -66,3 +66,10 @@ If you simulate a previous year, we'll still use today's electrical tariffs as w
 For example, if you simulate 2022 you will get electrical costs in today's prices, rather than in 2022's prices.
 We select a number of tariffs representing what was reasonably commercially available at the time of development: a fixed tariff, an Economy 7-like tariff with 7 cheap overnight hours, an Octopus Cosy-like tariff with cheap overnight and day periods and an expensive peak, and an Octopus Agile-like wholesale tariff.
 We also offer a PPA modelling purchases directly from renewable generators where possible (or the grid as a fallback)
+
+## Replacing Datasets
+
+If you have half hourly data that you are confident in, you can replace a dataset in the Sites tab once the main bundle of datasets is generated.
+To do this, first run a successful Generate All, then use the "Replace Dataset" button at the bottom of the Sites tab.
+This will take in a CSV with a "start_ts", "end_ts" and data columns, which should have 17520 half hourly entries covering the same calendar year.
+This will change the bundle, so might invalidate previous results generated with this bundle -- we'd recommend creating a fresh run of generate all before doing this process.
