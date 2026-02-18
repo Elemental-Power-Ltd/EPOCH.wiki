@@ -7,8 +7,10 @@ This requires you to have uploaded meter data and generated a dataset beforehand
 
 Fill in the components you might want to install in the form, and click "Simulate Scenario".
 You will then get a table of cost and carbon savings and high level metrics with tabs to look at different metrics.
-<img width="1660" height="542" alt="image" src="https://github.com/user-attachments/assets/3f3dd719-00f7-4db0-a388-eb87a6da2b07" />
+
+<img width="1660" height="542" alt="image" src="https://github.com/user-attachments/assets/d0208244-24eb-4dfa-9d65-467851323fe3" />
+
 
 The Show Analysis button will then take you to time series graphs of energy flows over time in your site.
-<img width="2424" height="1084" alt="image" src="https://github.com/user-attachments/assets/3aeac6f8-5ea5-4223-ad9d-c238722be8d1" />
+<img width="2424" height="1084" alt="image" src="https://github.com/user-attachments/assets/42a558ad-22b9-4900-8749-c08413ab08fc" />
 
