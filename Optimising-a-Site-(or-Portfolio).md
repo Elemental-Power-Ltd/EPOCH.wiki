@@ -43,7 +43,7 @@ For bi-objective optimisation problems without a portfolio CAPEX constraint, it 
 
 For bi-objective optimisation problems with a portfolio CAPEX constraint, it is recommended to use:  
 * NSGA-II if there are fewer than 10 sites
-* Sudo-Bayesian if there are more than 10 sites
+* Pseudo-Bayesian if there are more than 10 sites
 
 For many-objective optimisation problems, try using NSGA-II or Sudo-Bayesian.
 
@@ -58,7 +58,10 @@ It uses mutations and mating to evolve a diverse population of solutions toward 
 
 #### Limitations
 
-NSGA-II has inherent computational and memory limitations that become pronounced for large populations and high-dimensional objective spaces. In particular, the non-dominated sorting and selection steps require storing and comparing dominance relations whose memory footprint grows rapidly with population size, number of offspring, and number of objectives. In practice, this growth can become prohibitive and lead to out-of-memory errors. To ensure stable execution, we cap the combined population size (pop_size + n_offsprings) at 10,000. While this safeguard prevents excessive memory usage, it also introduces a limitation for problems with very large Pareto fronts. When the true Pareto front contains more than approximately 5,000 solutions, NSGA-II may begin to underperform, as the algorithm lacks sufficient population capacity to preserve diversity. Since diversity maintenance is critical for forward exploration in multi-objective optimization, this constraint can reduce solution quality in such large-front scenarios.
+NSGA-II has inherent computational and memory limitations that become pronounced for large populations and high-dimensional objective spaces.  
+In particular, the non-dominated sorting and selection step compares dominance relations across all solutions (population & offpsring). The memory footprint of this step grows rapidly with population size, number of offspring, number of objectives and non-dominated solutions (Pareto optimal).  
+This growth can lead to out-of-memory errors. To ensure stable execution, we cap the combined population size (pop_size + n_offsprings) at 10,000.  
+While this safeguard prevents excessive memory usage, it also introduces a limitation for problems with very large Pareto fronts. When the true Pareto front contains more than approximately 5,000 solutions, NSGA-II may begin to underperform, as the algorithm lacks sufficient population capacity to preserve diversity. Since diversity maintenance is critical for forward exploration in multi-objective optimization, this constraint can reduce solution quality in such large-front scenarios. Hence, why we recommend only using the NSGA-II algorithm for bi-objective problems with fewer than 10 sites.
 
 #### Hyperparameters
 
@@ -83,8 +86,14 @@ NSGA-II has inherent computational and memory limitations that become pronounced
 
 ### Separated NSGA-II
 
-Only applicable to portfolio problems.
-Re-implements the above NSGA-II algorithm to optimise each site in the portfolio individually and then recombines the site solutions into portfolio solutions. Portfolio level constraints are only applied as a filter when recombining the solutions, hence, this method does not work well with portfolio level constraints.
+### Description
+
+Optimises each site in the 
+Re-implements the above NSGA-II algorithm to optimise each site in the portfolio individually and then recombines the site solutions into portfolio solutions.
+
+#### Limitations
+
+Portfolio level constraints (such as a portfolio CAPEX limits) are only applied as a filter when recombining the solutions, hence, this method does not work well or at all with portfolio level constraints.
 
 ### Separated NSGA-II x NSGA-II
 
