@@ -52,7 +52,7 @@ Re-implements the above NSGA-II algorithm to optimise each site in the portfolio
 
 ### Separated NSGA-II x NSGA-II
 
-Chains the Separated NSGA-II and NSGA-II algorithms in sequence. The Separated NSGA-II solutions are used to initialise the NSGA-II population.
+Chains the Separated NSGA-II and NSGA-II algorithms in sequence. The Separated NSGA-II solutions are used to initialise the NSGA-II population. This can help will 
 
 ### Bayesian
 
