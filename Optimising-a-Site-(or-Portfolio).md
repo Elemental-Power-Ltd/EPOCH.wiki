@@ -30,8 +30,14 @@ However, a set of [default constraints](https://github.com/Elemental-Power-Ltd/E
 ## Algorithms
 
 There are 4 algorithms to chose from to tackle the optimisation.
-It is recommended to use NSGA-II for most problems.
-If you are optimising a large portfolio without any portfolio level constraints, you might find the Separated NSGA-II useful.
+
+For all single objective optimisation problems it is recommended to use NSGA-II.
+For multi-objective optimisation problems without a portfolio CAPEX constraint, it is recommended to use:
+* NSGA-II if there are fewer than 10 sites
+* Separated NSGA-II if there are more than 10 sites
+For multi-objective optimisation problems with a portfolio CAPEX constraint, it is recommended to use:
+* NSGA-II if there are fewer than 10 sites
+* Bayesian if there are more than 10 sites
 
 ### NSGA-II
 
