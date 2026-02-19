@@ -37,12 +37,13 @@ For multi-objective optimisation problems, the size of the Pareto-font can excee
 Since, the size of the Pareto-front is related to the choice and number of objectives, constraints and asset ranges, it is difficult to make definite recommendations, however, we broadly recommend the following:
 
 For bi-objective optimisation problems without a portfolio CAPEX constraint, it is recommended to use:
-* NSGA-II if there are 5 or fewer sites
+* NSGA-II if there are 10 or fewer sites
 * Separated NSGA-II x NSGA-II if there are 6 to 10 sites
 * Separated NSGA-II if there are more than 10 sites
 
 For bi-objective optimisation problems with a portfolio CAPEX constraint, it is recommended to use:  
-* NSGA-II if there are fewer than 10 sites
+* NSGA-II if there are 5 or fewer sites
+* Separated NSGA-II x NSGA-II if there are 6 to 10 sites
 * Pseudo-Bayesian if there are more than 10 sites
 
 For many-objective optimisation problems, try using NSGA-II or Sudo-Bayesian.
@@ -88,16 +89,24 @@ While this safeguard prevents excessive memory usage, it also introduces a limit
 
 ### Description
 
-Optimises each site in the 
 Re-implements the above NSGA-II algorithm to optimise each site in the portfolio individually and then recombines the site solutions into portfolio solutions.
 
 #### Limitations
 
-Portfolio level constraints (such as a portfolio CAPEX limits) are only applied as a filter when recombining the solutions, hence, this method does not work well or at all with portfolio level constraints.
+Since portfolio level constraints (such as a portfolio CAPEX limits) are only applied as a filter when recombining the solutions, this method does not work well or at all with portfolio level constraints.
+
+### Hyperparameters
+
+The hyperparameters are the same as those for NSGA-II. As the algorithm tackles each site individually, small population sizes will suffice.
 
 ### Separated NSGA-II x NSGA-II
 
-Chains the Separated NSGA-II and NSGA-II algorithms in sequence. The Separated NSGA-II solutions are used to initialise the NSGA-II population. This can help will 
+#### Description
+
+This algorithm aims to solve Separated NSGA-II's issues with portfolio CAPEX constraints.
+It chains the Separated NSGA-II and NSGA-II algorithms in sequence such that the solutions output by Separated NSGA-II are used to initialise the NSGA-II population. 
+Even if the Separated NSGA-II method is unable to find feasible solutions (within budget), the NSGA-II method can use these as a better than random starting point (similar to using the heuristic based population initilisation method). This is epseically useful for larger porfolios (more than 5 sites), where the NSGA-II algorithm may take time to converge towards the feasible search space.  
+Note, this can sometimes lead NSGA-II to collapse towards a local minima since the solutions provided by Separated NSGA-II are overwhelmingly better than any other random solution.
 
 ### Bayesian
 
