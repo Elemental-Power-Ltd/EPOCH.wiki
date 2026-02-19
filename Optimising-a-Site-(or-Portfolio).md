@@ -33,17 +33,53 @@ There are 4 algorithms to chose from to tackle the optimisation.
 
 For all single objective optimisation problems it is recommended to use NSGA-II.
 
-For multi-objective optimisation problems without a portfolio CAPEX constraint, it is recommended to use:
-* NSGA-II or Separated NSGA-II x NSGA-II if there are fewer than 10 sites
+For multi-objective optimisation problems, the size of the Pareto-font limits the performance and use of NSGA-II.  
+Since, the size of the Pareto-front is related to the choice and number of objectives, constraints and asset ranges, it is difficult to make definite recommendation, however, we broadly recommend the following:
+
+For bi-objective optimisation problems without a portfolio CAPEX constraint, it is recommended to use:
+* NSGA-II if there are 5 or fewer sites
+* Separated NSGA-II x NSGA-II if there are 6 to 10 sites
 * Separated NSGA-II if there are more than 10 sites
 
-For multi-objective optimisation problems with a portfolio CAPEX constraint, it is recommended to use:  
+For bi-objective optimisation problems with a portfolio CAPEX constraint, it is recommended to use:  
 * NSGA-II if there are fewer than 10 sites
-* Bayesian if there are more than 10 sites
+* Sudo-Bayesian if there are more than 10 sites
+
+For many-objective optimisation problems, try using NSGA-II or Sudo-Bayesian.
+
+If you have a large search space (greater than 20 sites), start with a coarse search space and use the results to identify promising regions. Once you have a rough map of good solutions, refine the search space and run a more granular optimization to improve solution quality.
 
 ### NSGA-II
 
-A simple implementation of NSGA-II. Can optimise a single site or a portfolios of sites.
+#### Description
+
+A simple implementation of NSGA-II, a population based genetic algorithm.  
+It uses mutations and mating to evolve a diverse population of solutions toward the Pareto-optimal front.  
+
+#### Limitations
+
+NSGA-II has inherent computational and memory limitations that become pronounced for large populations and high-dimensional objective spaces. In particular, the non-dominated sorting and selection steps require storing and comparing dominance relations whose memory footprint grows rapidly with population size, number of offspring, and number of objectives. In practice, this growth can become prohibitive and lead to out-of-memory errors. To ensure stable execution, we cap the combined population size (pop_size + n_offsprings) at 10,000. While this safeguard prevents excessive memory usage, it also introduces a limitation for problems with very large Pareto fronts. When the true Pareto front contains more than approximately 5,000 solutions, NSGA-II may begin to underperform, as the algorithm lacks sufficient population capacity to preserve diversity. Since diversity maintenance is critical for forward exploration in multi-objective optimization, this constraint can reduce solution quality in such large-front scenarios.
+
+#### Hyperparameters
+
+| Name | Description | Default |
+|------|-------------|---------|
+| `pop_size` | Size of the population maintained at each generation. Larger populations improve diversity and Pareto front coverage but increase computational cost; smaller populations run faster but may converge prematurely. | `256` |
+| `n_offsprings` | Number of offspring generated through crossover at each generation. Higher values improve exploration and convergence speed, while lower values reduce computational requirments. | `128` |
+| `prob_crossover` | Probability of applying crossover between two parents. Higher values encourage exploration, while lower values emphasize exploitation. | `0.2` |
+| `n_crossover` | Number of crossover points used during recombination. Higher values encourage exploration, while lower values emphasize exploitation. | `2` |
+| `prob_mutation` | Probability of applying mutation to each offspring. Higher values encourage exploration, while lower values emphasize exploitation. | `0.8` |
+| `std_scaler` | Scales the standard deviation of the mutation’s normal distribution. Larger values lead to more aggressive mutations, useful early in optimization; smaller values support fine local search later on. | `1.0` |
+| `tol` | Minimum required improvement in the population’s best fitness over a given period for the algorithm to continue. Increasing this leads to earlier termination; decreasing it allows longer refinement. | `0.1` |
+| `period` | Number of generations considered when checking fitness improvement for termination. Reducing this leads to earlier termination; Increasing it allows longer refinement. | `50` |
+| `cv_tol` | Minimum required improvement in the best constraint violation over a given period. Lower values enforce stricter convergence on feasibility; higher values allow earlier termination when constraints change slowly. | `0.001` |
+| `cv_period` | Number of generations considered when checking constraint violation improvement. Increasing this smooths noisy constraint behavior but delays termination decisions. | `100` |
+| `n_max_gen` | Maximum number of generations before termination. | `1000` |
+| `n_max_evals` | Maximum number of fitness evaluations before termination. | `1e14` |
+| `sampling` | Method used to generate the initial population. The estimate-based sampling method requires work and currently underperforms random sampling. | `RANDOM` |
+| `pop_size_incr_scalar` | Fraction by which `pop_size` and `n_offsprings` are increased when the number of optimal solutions exceeds a 'pop_size_incr_threshold'. | `0.1` |
+| `pop_size_incr_threshold` | Fraction of the population that must be optimal solutions before triggering an automatic population size increase. Lower values trigger expansion earlier; higher values are more conservative. | `0.9` |
+| `return_least_infeasible` | If no feasible solution is found, returns the solution with the smallest constraint violation. Disabling this is useful when strictly feasible solutions are required. | `True` |
 
 ### Separated NSGA-II
 
