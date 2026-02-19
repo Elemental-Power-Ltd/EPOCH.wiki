@@ -108,6 +108,11 @@ It chains the Separated NSGA-II and NSGA-II algorithms in sequence such that the
 Even if the Separated NSGA-II method is unable to find feasible solutions (within budget), the NSGA-II method can use these as a better than random starting point (similar to using the heuristic based population initilisation method). This is epseically useful for larger porfolios (more than 5 sites), where the NSGA-II algorithm may take time to converge towards the feasible search space.  
 Note, this can sometimes lead NSGA-II to collapse towards a local minima since the solutions provided by Separated NSGA-II are overwhelmingly better than any other random solution.
 
+### Hyperparameters
+
+The hyperparameters are the same as those for NSGA-II.  
+Different hyperparameters can be specified for each of Separated NSGA-II and NSGA-II.
+
 ### Bayesian
 
 Only applicable to portfolio problems with a portfolio level CAPEX upper bound.
