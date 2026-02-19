@@ -87,7 +87,7 @@ While this safeguard prevents excessive memory usage, it also introduces a limit
 
 ### Separated NSGA-II
 
-### Description
+#### Description
 
 Re-implements the above NSGA-II algorithm to optimise each site in the portfolio individually and then recombines the site solutions into portfolio solutions.
 
