@@ -33,7 +33,7 @@ There are 4 algorithms to chose from to tackle the optimisation.
 
 For all single objective optimisation problems it is recommended to use NSGA-II.
 
-For multi-objective optimisation problems, the size of the Pareto-font limits the performance and use of the algorithms.  
+For multi-objective optimisation problems, the size of the Pareto-font can exceed the limits of each of the algorithms.  
 Since, the size of the Pareto-front is related to the choice and number of objectives, constraints and asset ranges, it is difficult to make definite recommendations, however, we broadly recommend the following:
 
 For bi-objective optimisation problems without a portfolio CAPEX constraint, it is recommended to use:
@@ -47,7 +47,7 @@ For bi-objective optimisation problems with a portfolio CAPEX constraint, it is 
 
 For many-objective optimisation problems, try using NSGA-II or Sudo-Bayesian.
 
-If you have a large search space (greater than 20 sites), start with a coarse search space and use the results to identify promising regions. Once you have a rough map of good solutions, refine the search space and run a more granular optimization to improve solution quality.
+If you have a very large portfolio (greater than 20 sites), start with coarse site ranges and use the results to identify promising regions. Once you have a rough idea of good solutions, refine the search space and run a more granular optimisation to improve solution quality.
 
 ### NSGA-II
 
