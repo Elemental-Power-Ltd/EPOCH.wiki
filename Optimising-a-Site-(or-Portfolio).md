@@ -33,8 +33,8 @@ There are 4 algorithms to chose from to tackle the optimisation.
 
 For all single objective optimisation problems it is recommended to use NSGA-II.
 
-For multi-objective optimisation problems, the size of the Pareto-font limits the performance and use of NSGA-II.  
-Since, the size of the Pareto-front is related to the choice and number of objectives, constraints and asset ranges, it is difficult to make definite recommendation, however, we broadly recommend the following:
+For multi-objective optimisation problems, the size of the Pareto-font limits the performance and use of the algorithms.  
+Since, the size of the Pareto-front is related to the choice and number of objectives, constraints and asset ranges, it is difficult to make definite recommendations, however, we broadly recommend the following:
 
 For bi-objective optimisation problems without a portfolio CAPEX constraint, it is recommended to use:
 * NSGA-II if there are 5 or fewer sites
