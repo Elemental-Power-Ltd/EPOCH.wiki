@@ -95,7 +95,7 @@ Re-implements the above NSGA-II algorithm to optimise each site in the portfolio
 
 Since portfolio level constraints (such as a portfolio CAPEX limits) are only applied as a filter when recombining the solutions, this method does not work well or at all with portfolio level constraints.
 
-### Hyperparameters
+#### Hyperparameters
 
 The hyperparameters are the same as those for NSGA-II. As the algorithm tackles each site individually, small population sizes will suffice.
 
@@ -109,7 +109,7 @@ Even if the Separated NSGA-II method is unable to find feasible solutions (withi
 This is especially useful for larger portfolios with more than 5 sites, where the NSGA-II algorithm may take time to converge towards the feasible search space.  
 However, this can sometimes lead NSGA-II to collapse towards a local minima since the solutions provided by Separated NSGA-II are overwhelmingly better than any other random solution.
 
-### Hyperparameters
+#### Hyperparameters
 
 The hyperparameters are the same as those for NSGA-II.  
 Different hyperparameters can be specified for each of Separated NSGA-II and NSGA-II.
