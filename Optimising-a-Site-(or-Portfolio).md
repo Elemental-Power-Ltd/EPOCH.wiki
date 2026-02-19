@@ -103,10 +103,11 @@ The hyperparameters are the same as those for NSGA-II. As the algorithm tackles 
 
 #### Description
 
-This algorithm aims to solve Separated NSGA-II's issues with portfolio CAPEX constraints.
-It chains the Separated NSGA-II and NSGA-II algorithms in sequence such that the solutions output by Separated NSGA-II are used to initialise the NSGA-II population. 
-Even if the Separated NSGA-II method is unable to find feasible solutions (within budget), the NSGA-II method can use these as a better than random starting point (similar to using the heuristic based population initilisation method). This is epseically useful for larger porfolios (more than 5 sites), where the NSGA-II algorithm may take time to converge towards the feasible search space.  
-Note, this can sometimes lead NSGA-II to collapse towards a local minima since the solutions provided by Separated NSGA-II are overwhelmingly better than any other random solution.
+This algorithm aims to solve Separated NSGA-II's issues with portfolio CAPEX constraints.  
+It chains the Separated NSGA-II and NSGA-II algorithms in sequence such that the solutions output by Separated NSGA-II are used to initialise the NSGA-II population.  
+Even if the Separated NSGA-II method is unable to find feasible solutions (within budget), the NSGA-II method can use these as a better than random starting point (similar to using the heuristic based population initilisation method).  
+This is especially useful for larger portfolios with more than 5 sites, where the NSGA-II algorithm may take time to converge towards the feasible search space.  
+However, this can sometimes lead NSGA-II to collapse towards a local minima since the solutions provided by Separated NSGA-II are overwhelmingly better than any other random solution.
 
 ### Hyperparameters
 
