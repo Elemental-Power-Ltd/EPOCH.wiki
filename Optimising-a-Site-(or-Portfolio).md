@@ -29,14 +29,15 @@ However, a set of [default constraints](https://github.com/Elemental-Power-Ltd/E
 
 ## Algorithms
 
-There are 4 algorithms to chose from to tackle the optimisation.
+We provide 4 alternative algorithms for use in solving the optimisation problem. These all use genetic algorithms, at least as a fundamendal building block, which allows us to traverse the search space efficiently. We describe each of the four approaches in a bit more detail in separate subsections below. 
 
-For all single objective optimisation problems it is recommended to use NSGA-II.
+If you are looking to optimise with respect to a single objective (e.g. maximising CO2e emissions savings for a given upper limit on CAPEX spend), then we recommend using NSGA-II, which is a particular class of genetic algorithm.
 
-For multi-objective optimisation problems, the size of the Pareto-font can exceed the limits of each of the algorithms.  
-Since the size of the Pareto-front is related to the choice and number of objectives, constraints and asset ranges, it is difficult to make strong recommendations, however, we broadly recommend the following:
+For multi-objective optimisation problems, most of these algorithms involve the iterative construction and combination of multiple Pareto fronts. The size of these Pareto fronts and the computational burden associated with their combination, increases exponentially as we increase the scale of the optimisation problem, which can result in memory issues.
 
-For bi-objective optimisation problems without a portfolio CAPEX constraint, it is recommended to use:
+The size of a Pareto front is affected by the choice and number of objectives and constraints, as well as the dimension, range and resolution of the asset search space. As a result, it is difficult to make strong recommendations, however we broadly recommend the following choice of algorithms.
+
+For bi-objective optimisation problems without a portfolio CAPEX constraint, we recommend using:
 * NSGA-II if there are 10 or fewer sites
 * Separated NSGA-II if there are more than 10 sites
 
@@ -45,9 +46,9 @@ For bi-objective optimisation problems with a portfolio CAPEX constraint, it is 
 * Separated NSGA-II x NSGA-II if there are 6 to 10 sites
 * Pseudo-Bayesian if there are more than 10 sites
 
-For many-objective optimisation problems, try using NSGA-II or Sudo-Bayesian.
+For optimisation problems with more than two objectives, we recommend first trying NSGA-II or Pseudo-Bayesian optimisation.
 
-If you find that the optimisation tasks are taking a while to converge (> 1 hour), reduce the granularity of your site ranges and use the results to identify promising regions. Once you have a rough idea of good solutions, refine the search space and run a more granular optimisation to improve solution quality.
+If you find that your optimisation tasks are taking a while to converge (> 1 hour), reduce the granularity of your site ranges and use the results to identify promising regions of the search space. Once you have a rough idea of good solutions, refine the search space and run a more granular optimisation to improve solution quality.
 
 ### NSGA-II
 
