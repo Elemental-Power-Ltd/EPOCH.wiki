@@ -54,8 +54,9 @@ If you find that your optimisation tasks are taking a while to converge (> 1 hou
 
 #### Description
 
-A simple implementation of NSGA-II, a population based genetic algorithm.  
-It uses mutations and mating to evolve a diverse population of solutions toward the Pareto-optimal front.  
+This is a straightforward implementation of NSGA-II, a population-based genetic algorithm that is popular in energy system optimisation problems. In short, genetic algorithms propagate — or evolve — a diverse population of solutions toward a Pareto-optimal front, by using a combination of *selection*, *crossover* and *mutation* moves to mimic natural selection. 
+
+This version of NSGA-II treats the collection of all possible combinations of energy upgrades *over the entire portfolio* as a single search space, and optimises over this directly.
 
 #### Limitations
 
