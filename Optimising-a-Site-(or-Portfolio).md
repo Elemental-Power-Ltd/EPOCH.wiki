@@ -89,29 +89,37 @@ While this safeguard prevents excessive memory usage, it also introduces a limit
 
 #### Description
 
-Re-implements the above NSGA-II algorithm to optimise each site in the portfolio individually and then recombines the site solutions into portfolio solutions.
+This is an implementation of the NSGA-II algorithm that separately attacks the search space for each individual site in the portfolio. The resulting site-specific Pareto fronts are then combined to give a Pareto-optimal set of solutions for the full portfolio.
 
 #### Limitations
 
-Since portfolio level constraints (such as a portfolio CAPEX limit) are only applied as a filter when recombining the solutions, this method does not work well or at all with portfolio level constraints.
+This method should not be used when there are portfolio-level constraints, such as an upper limit on CAPEX spending across the whole portfolio, as these constraints introduce coupling between sites. 
+
+Suppose we have a two-site portfolio with CAPEX spend limited over the whole portfolio, but with no preference on how the CAPEX is split across the two sites. The viability (and therefore the optimality) of an upgrade scenario for one site is critically dependent on the proposed upgrades for the other site, and so we cannot simply divide and conquer.
 
 #### Hyperparameters
 
-The hyperparameters are the same as those for NSGA-II but keep in mind the algorithm tackles each site individually (i.e. Increasing the number of sites in the portfolio shouldn't require a modification of the hyperparameters).
+The hyperparameters are the same as those for NSGA-II, but keep in mind the fact that the algorithm tackles each site individually (i.e. increasing the number of sites in the portfolio shouldn't require a modification of the hyperparameters).
 
 ### Separated NSGA-II x NSGA-II
 
 #### Description
 
-This algorithm aims to solve Separated NSGA-II's issues with portfolio CAPEX constraints.  
-It chains the Separated NSGA-II and NSGA-II algorithms in sequence such that the solutions output by Separated NSGA-II are used to initialise the NSGA-II population.  
-Even if the Separated NSGA-II method is unable to find feasible solutions (within budget), the NSGA-II method can use these as a starting point (similar to using the heuristic based population initilisation method).  
-This is especially useful for larger portfolios with more than 5 sites, where the NSGA-II algorithm may take time to converge towards the feasible search space.  
-However, this can sometimes lead NSGA-II to collapse towards a local minima since the solutions provided by Separated NSGA-II are overwhelmingly better than any other random solution.
+This algorithm aims to solve the issues faced by Separated NSGA-II with portfolio CAPEX constraints.
+
+The method chains the Separated NSGA-II and NSGA-II algorithms in sequence, such that the solutions output by Separated NSGA-II are used to initialise the NSGA-II population.
+
+Even if the Separated NSGA-II method is unable to find feasible solutions (e.g. solutions that do not respect a portfolio-level CAPEX budget), the NSGA-II method can use these infeasible solutions as a starting point; this is similar to using the heuristic-based population initialisation method.
+
+This approach is especially useful for larger portfolios with more than 5 sites, where the NSGA-II algorithm may take time to converge towards the feasible search space.
+
+#### Limitations
+This method may be susceptible to providing solutions in a local minimum of the search space. The initialising solutions provided by Separated NSGA-II are often a significant improvement over other solutions in the feasible search space for the portfolio, and so effective exploration of this search space can be difficult to achieve.
 
 #### Hyperparameters
 
 The hyperparameters are the same as those for NSGA-II.  
+
 Different hyperparameters can be specified for each of the Separated NSGA-II and NSGA-II components.
 
 ### Pseudo-Bayesian
