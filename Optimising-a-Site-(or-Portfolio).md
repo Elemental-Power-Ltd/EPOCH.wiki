@@ -126,13 +126,17 @@ Different hyperparameters can be specified for each of the Separated NSGA-II and
 
 #### Description
 
-This algorithm was developed in hopes of extending the service's limitations past those imposed by NSGA-II's memory constraints.  
-The problem is re-modeled into an budget allocation problem. Portfolios are separated into multiple sub-portfolios, and the Bayesian optimiser's task is to optimise the distribution of CAPEX across these sub-portfolios.  
-Hence, at each generation, the Bayesian optimiser proposes candidate CAPEX allocations for each sub-portfolio. NSGA-II is then used to find Pareto fronts for each sub-portfolio at their respective CAPEX limit. The solutions are then combined together into portfolio solutions.
+This algorithm was developed in hopes of extending the service's limitations past those imposed by NSGA-II's memory constraints.
+
+The problem is re-formulated as a CAPEX budget allocation problem. Portfolios are separated into multiple sub-portfolios, and we address the resulting hierarchical optimisation problem. Within each sub-portfolio, the task is to optimise the choice of energy upgrades (as usual), given some specified upper limit on CAPEX spend for that sub-portfolio. There is then an overarching optimisation problem that seeks to find the optimal distribution of portfolio CAPEX across all sub-portfolios. 
+
+The top-level optimiser uses the machinery of Bayesian optimisation, although it does not fall neatly into the traditional BO specification; we therefore refer to this as pseudo-Bayesian optimisation. 
+
+At each generation, our pseudo-Bayesian optimiser proposes candidate CAPEX allocations for each sub-portfolio. NSGA-II is then used to find Pareto fronts for each sub-portfolio at their respective CAPEX limit. The solutions are then combined together into portfolio solutions and returned to the top-level pseudo-Bauesian optimiser.
 
 #### Limitations
 
-Unfortunately, the algorithm is affected by the same inherent memory limitations as NSGA-II. During the combination phase, dominance relations across all solutions must be compared. To avoid out-of-memory issues, this is performed in batches. For very large portfolios (> than 15), the combination phase can take an extensive amount of time. Hence, convergence is no longer an issue, but runtime is.
+Unfortunately, this algorithm is affected by the same inherent memory limitations as NSGA-II. During the combination of sub-portfolio Pareto fronts, dominance relations across all solutions must be compared. To avoid out-of-memory issues, this is performed in batches. For very large portfolios (> 15), the combination phase can take a significant amount of time. Hence, convergence is no longer an issue, but runtime is.
 
 #### Hyperparameters
 
@@ -147,32 +151,32 @@ Unfortunately, the algorithm is affected by the same inherent memory limitations
 | `mc_samples` | Number of Monte Carlo samples used to estimate the acquisition function. Increasing this improves estimation accuracy but raises computational cost. | `128` |
 | `NSGA2_param` | Hyperparameters for the NSGA-II optimiser used within the Bayesian workflow. | `pop_size=128, n_offsprings=64` |
 
+#### A Brief Look at the Maths of BO
+Central to Bayesian optimisation is the use of a probabilistic surrogate model. Given an optimisation problem without an explicit functional form, BO places a Gaussian process prior over the unknown function and updates this to a posterior as input-output pairs are sequentially observed. The machinery of Bayesian optimisation is designed so that evaluations of the unknown function are sequentially concentrated in regions of the input space associated with improved objective values.
+
+For our portfolio optimisation problem, we are looking to find the split of CAPEX across sub-portfolios/sites that leads to the optimal portfolio-level Pareto front -- e.g. the set of scenarios that jointly maximises CO2e savings and NPV. Strictly speaking then, our ‘unknown function’ is a set-valued mapping from inputs (CAPEX distribution across sub-portfolios) to outputs (a portfolio-level Pareto-front, containing many Pareto-optimal solutions). As a result, it would not be accurate to consider this approach to be ‘true’ Bayesian optimisation -- we cannot use the standard surrogate models (i.e. Gaussian processes) to construct a coherent probabilistic model of our unknown *set-valued* function. We can, however, use the machinery of Bayesian optimisation as a sequential design strategy to explore CAPEX allocations that generate superior trade-offs. The surrogate therefore guides search toward regions of the allocation space that yield improved Pareto fronts, even though it does not represent a full probabilistic model over the fronts themselves. We have found that this pseudo-Bayesian optimisation approach allows us to consider portfolios with more sites than we would manage using only NSGA-II. Moreover, for small portfolios where direct comparison of NSGA-II against this pseudo-BO approach is possible, we have found that the two approaches return similar guidance for the optimal CAPEX split. 
+
+It should be possible to get around the complication presented by the set-valued nature of the portfolio optimisation problem. Instead of trying to approximate the mapping from CAPEX split to a portfolio-level Pareto front, we could consider the function that takes CAPEX split and some weight parameter w as inputs and returns the optimal value of a weighted combination of objectives $w$CO2e + $(1-w)$NPV. This would give an objective function with two inputs and a single output, effectively giving us a single point on the Pareto front for each choice of w. Applying Bayesian optimisation in this setting would be straightforward and more directly aligned with standard BO methodology.
+
+However, this reformulation introduces practical trade-offs, which we discuss below.
+
 ### Research Bayesian
 
 #### Description
 
-The above Bayesian optimisation method is called Pseudo-Bayesian as it doesn't respect the mathematical requirements of Bayesian optimisation (Explanation detailed below).  
-Hence, an alternative Bayesian optimisation method which does respect the mathematical requirements is in development.  
-The mathematical requirements are respected by converting the usub-portoflio problem from pure Multi Objective Optimisation to scalar Multi Objective Optimisation. The objectives are no longer optimised separately, instead a single scalar combination of the objectives (F(x) = Σ (w_i * f_i(x))  for i = 1..k where k is the number of objectives) is the target.  
-Hence, on top of controling the CAPEX budget for each sub-portfolio, the research algorithm also controls the weighting of objective for each of the sub-portfolios.
+As mentioned above, the pseudo-Bayesian approach is so-called as it uses the machinery of BO without satisfying the technical requirements. We have therefore been developing an alternative approach that does satisfy the technical requirements of Bayesian optimisation, and we detail this approach here. 
+
+We take the same hierarchical setup detailed in the above description of pseudo-BO. For each sub-portfolio, we scalarise the multi-objective optimisation problem: rather than finding a Pareto front of solutions that manage the trade-off between multiple objectives, we perform single-objective optimisation for a scalar combination of the $k$ objectives $F(x) = \sum_i=1^k (w_i * f_i(x))$.
+
+Hence, on top of controling the CAPEX budget for each sub-portfolio, the top-level optimisation algorithm is used to explore different weight vectors $w=(w_1,...,w_k)$.
 
 #### Drawbacks
 
-The algorithm does not have any limitations, however, it does have significant drawbacks.  
-As a result of converting the underlying problem method from pure MOO to scalar MOO, NSGA-II becomes overkill and its benefits are reduced (maintaining and returning a population of diverse solutions). Moreover, the evaluation of each candidate generated by the BO machinery only generates a single solution, hence, it takes much longer to converge and fill-in the Pareto-front.
+The reformulation of the sub-portfolio optimisation problem from multi-objective optimisation to a scalarised problem allows us to use a valid implementation of Bayesian optimisation for the overarching optimisation of the portfolio constraint. It also introduces some practical tradeoffs, however. 
 
-Further work is required to improve the performance of the algorithm before, namely in finding a way to return the sub-portfolio problem to pure MOO whilst maintaining the mathematical requirements for BO.
+For the top-level optimisation problem, exploration of the augmented input space (which now includes the weight vector $w$) requires significantly more evaluations to obtain a full portfolio-level Pareto front. This is because each time we run the sub-portfolio optimisations, we get only a single point (after 'recombination') on the portfolio-level Pareto front. Since this reduction in output is not achieved with commensurate computational savings, the resulting convergence time is often too great for this approach to be of practical use. 
 
-#### Mathematical Requirements of BO explained
-
-Central to Bayesian optimisation is the use of a probabilistic surrogate model. Given an optimisation problem without an explicit functional form, BO places a Gaussian process prior over the unknown function and updates this to a posterior as input-output pairs are sequentially observed. The machinery of Bayesian optimisation is designed so that evaluations of the unknown function are sequentially concentrated in regions of the input space associated with improved objective values.
- 
-For portfolio optimisation, we are looking to find the split of CAPEX across sites that leads to the optimal Pareto front -- i.e. the set of scenarios that jointly maximises CO2e savings and NPV. Strictly speaking then, our unknown function is a set-valued mapping from inputs to outputs. As a result, it would not be accurate to consider this approach to be ‘true’ Bayesian optimisation -- we are not constructing a coherent probabilistic model of our unknown set-valued function. We can, however, use the machinery of Bayesian optimisation as a sequential design strategy to explore CAPEX allocations that generate superior trade-offs. The surrogate therefore guides search toward regions of the allocation space that yield improved Pareto fronts, even though it does not represent a full probabilistic model over the fronts themselves.
-We have found that this pseudo-Bayesian optimisation approach allows us to consider portfolios with more sites than we would manage using only NSGA-II. Moreover, for small portfolios where direct comparison of NSGA-II against this pseudo-BO approach is possible, we have found that the two approaches return similar guidance for the optimal CAPEX split. [can we check this last point please?]
- 
-It may be possible to get around the complication presented by the set-valued nature of our portfolio optimisation problem. Instead of trying to approximate the mapping from CAPEX split to a portfolio-level Pareto front, we could consider the function that takes CAPEX split and some weight parameter $w$ as inputs and returns the optimal value of a weighted combination of objectives $w$CO2e + $(1-w)$NPV. This would give an objective function with two inputs and a single output, effectively giving us a single point on the Pareto front for each choice of $w$. Applying Bayesian optimisation in this setting would be straightforward and more directly aligned with standard BO methodology.
- 
-However, this reformulation introduces practical trade-offs. Exploration of the augmented input space (which now includes the weight parameter $w$) would require significantly more evaluations to obtain a full Pareto front. Each evaluation of the black-box function gives only a single point on the front, and this is not achieved with commensurate computational savings.
+It’s also worth noting that, as a result of converting the sub-portfolio optimisation method from MOO to a scalarised version, we remove much of the benefit of using NSGA-II — namely, the ability to maintain and return a diverse population of solutions.
 
 #### Hyperparameters
 
