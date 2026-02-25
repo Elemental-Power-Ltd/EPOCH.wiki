@@ -60,9 +60,8 @@ This version of NSGA-II treats the collection of all possible combinations of en
 
 #### Limitations
 
-NSGA-II has inherent memory limitations that become pronounced for large populations and high-dimensional objective spaces.  
-In particular, the non-dominated sorting and selection step compares dominance relations across all solutions (population & offpsring). The memory footprint of this step grows rapidly with population size, number of offspring, number of objectives and non-dominated solutions (Pareto optimal).  
-This growth can lead to out-of-memory errors. To ensure stable execution, we cap the combined population size (pop_size + n_offsprings) at 10,000.  
+NSGA-II has inherent memory limitations that become pronounced for large populations and high-dimensional objective spaces. In particular, the non-dominated sorting and selection step compares dominance relations across all solutions (population & offpsring). The memory footprint of this step grows rapidly with population size, number of offspring, number of objectives and non-dominated solutions (Pareto optimal). This growth can lead to out-of-memory errors. To ensure stable execution, we cap the combined population size (pop_size + n_offsprings) at 10,000.  
+
 While this safeguard prevents excessive memory usage, it also introduces a limitation for problems with very large Pareto fronts. When the true Pareto front contains more than approximately 5,000 solutions, NSGA-II will begin to underperform, as the algorithm lacks sufficient population capacity to preserve diversity. Since diversity maintenance is critical for forward exploration in multi-objective optimization, this constraint can reduce solution quality in such large-front scenarios. Hence, why we recommend only using the NSGA-II algorithm for bi-objective problems with fewer than 10 sites.
 
 #### Hyperparameters
