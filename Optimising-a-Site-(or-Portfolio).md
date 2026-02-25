@@ -167,7 +167,7 @@ However, this reformulation introduces practical trade-offs, which we discuss be
 As mentioned above, the pseudo-Bayesian approach is so-called as it uses the machinery of BO without satisfying the technical requirements. We have therefore been developing an alternative approach that does satisfy the technical requirements of Bayesian optimisation, and we detail this approach here. 
 
 We take the same hierarchical setup detailed in the above description of pseudo-BO. For each sub-portfolio, we scalarise the multi-objective optimisation problem: rather than finding a Pareto front of solutions that manage the trade-off between multiple objectives, we perform single-objective optimisation for a scalar combination $F$ of the $k$ objectives:
-$$F(x) = \sum_{i=1}^{k} (w_i * f_i(x)).$$
+\[F(x) = \sum_{i=1}^{k} (w_i * f_i(x)).\]
 
 Hence, on top of controling the CAPEX budget for each sub-portfolio, the top-level optimisation algorithm is used to explore different weight vectors $w=(w_1,...,w_k)$.
 
