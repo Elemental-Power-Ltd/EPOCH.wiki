@@ -10,7 +10,7 @@ Where you have multiple ranges available, such as heat pumps between 1 kWth and 
 ## Objectives
 
 All [metrics output by the simulator](https://github.com/Elemental-Power-Ltd/EPOCH/wiki/EPOCH-Outputs) can be set as objectives for optimisation. 
-A single or mulitple objectives can be selected. If a single objective is selected, at most one solution will be returned. If multiple objectives are selected, a list of Pareto optimal solutions will be returned.
+A single or multiple objectives can be selected. If a single objective is selected, at most one solution will be returned. If multiple objectives are selected, a list of Pareto optimal solutions will be returned.
 
 It is recommended to select one financial objective (NPV balance, Operating Balance, ROI, etc...) and one carbon objective (Total Carbon Savings, Carbon Cost, etc...).
 
