@@ -37,7 +37,7 @@ If you are looking to optimise with respect to a single objective (e.g. maximisi
 
 For multi-objective optimisation problems, most of these algorithms involve the iterative construction and combination of multiple Pareto fronts. The size of these Pareto fronts and the computational burden associated with their combination, increases exponentially as we increase the scale of the optimisation problem, which can result in memory issues.
 
-The size of a Pareto front is affected by the choice and number of objectives and constraints, as well as the dimension, range and resolution of the asset search space. As a result, it is difficult to make strong recommendations, however we broadly recommend the following choice of algorithms.
+The size of a Pareto front is affected by the choice and number of objectives and constraints, as well as the dimension, range and resolution of the asset search space. As a result, it is difficult to make strong recommendations. However, we broadly recommend the following choice of algorithms.
 
 For bi-objective optimisation problems without a portfolio CAPEX constraint, we recommend using:
 * NSGA-II if there are 10 or fewer sites
@@ -50,7 +50,9 @@ For bi-objective optimisation problems with a portfolio CAPEX constraint, it is 
 
 For optimisation problems with more than two objectives, we recommend first trying NSGA-II or Pseudo-Bayesian optimisation.
 
-If you find that your optimisation tasks are taking a while to converge (> 1 hour), reduce the granularity of your site ranges and use the results to identify promising regions of the search space. Once you have a rough idea of good solutions, refine the search space and run a more granular optimisation to improve solution quality.
+If you find that your optimisation tasks are taking a while to converge (> 1 hour), consider the following approach:
+1. Reduce the granularity of your site ranges and use the results to identify promising regions of the search space.
+2. Refine the search space and run a more granular optimisation to improve solution quality.
 
 ### NSGA-II
 
@@ -124,7 +126,7 @@ The hyperparameters are the same as those for NSGA-II.
 
 Different hyperparameters can be specified for each of the Separated NSGA-II and NSGA-II components.
 
-### Pseudo-Bayesian
+### Pseudo-Bayesian Optimisation
 
 #### Description
 
@@ -154,7 +156,7 @@ Unfortunately, this algorithm is affected by the same inherent memory limitation
 | `NSGA2_param` | Hyperparameters for the NSGA-II optimiser used within the Bayesian workflow. | `pop_size=128, n_offsprings=64` |
 
 #### A Brief Look at the Maths of BO
-Central to Bayesian optimisation is the use of a probabilistic surrogate model. Given an optimisation problem without an explicit functional form, BO places a Gaussian process prior over the unknown function and updates this to a posterior as input-output pairs are sequentially observed. The machinery of Bayesian optimisation is designed so that evaluations of the unknown function are sequentially concentrated in regions of the input space associated with improved objective values.
+This section explains why the pseudo-BO approach is not a strict implementation of Bayesian optimisation, despite using much of its machinery. Central to Bayesian optimisation is the use of a probabilistic surrogate model. Given an optimisation problem without an explicit functional form, BO places a Gaussian process prior over the unknown function and updates this to a posterior as input-output pairs are sequentially observed. The machinery of Bayesian optimisation is designed so that evaluations of the unknown function are sequentially concentrated in regions of the input space associated with improved objective values.
 
 For our portfolio optimisation problem, we are looking to find the split of CAPEX across sub-portfolios/sites that leads to the optimal portfolio-level Pareto front -- e.g. the set of scenarios that jointly maximises CO2e savings and NPV. Strictly speaking then, our ‘unknown function’ is a set-valued mapping from inputs (CAPEX distribution across sub-portfolios) to outputs (a portfolio-level Pareto-front, containing many Pareto-optimal solutions). As a result, it would not be accurate to consider this approach to be ‘true’ Bayesian optimisation -- we cannot use the standard surrogate models (i.e. Gaussian processes) to construct a coherent probabilistic model of our unknown *set-valued* function. We can, however, use the machinery of Bayesian optimisation as a sequential design strategy to explore CAPEX allocations that generate superior trade-offs. The surrogate therefore guides search toward regions of the allocation space that yield improved Pareto fronts, even though it does not represent a full probabilistic model over the fronts themselves. We have found that this pseudo-Bayesian optimisation approach allows us to consider portfolios with more sites than we would manage using only NSGA-II. Moreover, for small portfolios where direct comparison of NSGA-II against this pseudo-BO approach is possible, we have found that the two approaches return similar guidance for the optimal CAPEX split. 
 
