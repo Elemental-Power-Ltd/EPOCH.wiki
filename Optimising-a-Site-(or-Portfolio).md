@@ -31,7 +31,7 @@ However, a set of [default constraints](https://github.com/Elemental-Power-Ltd/E
 
 ## Algorithms
 
-EPOCH supports multiple optimisation algorithms, each suited to different problem sizes and computational budgets. These all use genetic algorithms, at least as a fundamendal building block, which allows us to traverse the search space efficiently. We describe each of the four approaches in a bit more detail in separate subsections below. 
+EPOCH supports multiple optimisation algorithms, each suited to different problem sizes and computational budgets. These all use genetic algorithms, at least as a fundamental building block, which allows us to traverse the search space efficiently. We describe each of the four approaches in a bit more detail in separate subsections below. 
 
 If you are looking to optimise with respect to a single objective (e.g. maximising CO2e emissions savings for a given upper limit on CAPEX spend), then we recommend using NSGA-II, which is a particular class of genetic algorithm.
 
@@ -62,20 +62,20 @@ This version of NSGA-II treats the collection of all possible combinations of en
 
 #### Limitations
 
-NSGA-II has inherent memory limitations that become pronounced for large populations and high-dimensional objective spaces. In particular, the non-dominated sorting and selection step compares dominance relations across all solutions (population & offpsring). The memory footprint of this step grows rapidly with population size, number of offspring, number of objectives and non-dominated solutions (Pareto optimal). This growth can lead to out-of-memory errors. To ensure stable execution, we cap the combined population size (pop_size + n_offsprings) at 10,000.  
+NSGA-II has inherent memory limitations that become pronounced for large populations and high-dimensional objective spaces. In particular, the non-dominated sorting and selection step compares dominance relations across all solutions (population & offspring). The memory footprint of this step grows rapidly with population size, number of offspring, number of objectives and non-dominated solutions (Pareto optimal). This growth can lead to out-of-memory errors. To ensure stable execution, we cap the combined population size (pop_size + n_offsprings) at 10,000.  
 
-While this safeguard prevents excessive memory usage, it also introduces a limitation for problems with very large Pareto fronts. When the true Pareto front contains more than approximately 5,000 solutions, NSGA-II will begin to underperform, as the algorithm lacks sufficient population capacity to preserve diversity. Since diversity maintenance is critical for forward exploration in multi-objective optimization, this constraint can reduce solution quality in such large-front scenarios. Hence, why we recommend only using the NSGA-II algorithm for bi-objective problems with fewer than 10 sites.
+While this safeguard prevents excessive memory usage, it also introduces a limitation for problems with very large Pareto fronts. When the true Pareto front contains more than approximately 5,000 solutions, NSGA-II will begin to underperform, as the algorithm lacks sufficient population capacity to preserve diversity. Since diversity maintenance is critical for forward exploration in multi-objective optimisation, this constraint can reduce solution quality in such large-front scenarios. Hence, why we recommend only using the NSGA-II algorithm for bi-objective problems with fewer than 10 sites.
 
 #### Hyperparameters
 
 | Name | Description | Default |
 |------|-------------|---------|
 | `pop_size` | Size of the population maintained at each generation. Larger populations improve diversity and Pareto front coverage but increase computational cost; smaller populations run faster but may converge prematurely. | `256` |
-| `n_offsprings` | Number of offspring generated through crossover at each generation. Higher values improve exploration and convergence speed, while lower values reduce computational requirments. | `128` |
+| `n_offsprings` | Number of offspring generated through crossover at each generation. Higher values improve exploration and convergence speed, while lower values reduce computational requirements. | `128` |
 | `prob_crossover` | Probability of applying crossover between two parents. Higher values encourage exploration, while lower values emphasize exploitation. | `0.2` |
 | `n_crossover` | Number of crossover points used during recombination. Higher values encourage exploration, while lower values emphasize exploitation. | `2` |
 | `prob_mutation` | Probability of applying mutation to each offspring. Higher values encourage exploration, while lower values emphasize exploitation. | `0.8` |
-| `std_scaler` | Scales the standard deviation of the mutation’s normal distribution. Larger values lead to more aggressive mutations, useful early in optimization; smaller values support fine local search later on. | `1.0` |
+| `std_scaler` | Scales the standard deviation of the mutation’s normal distribution. Larger values lead to more aggressive mutations, useful early in optimisation; smaller values support fine local search later on. | `1.0` |
 | `tol` | Minimum required improvement in the population’s best fitness over a given period for the algorithm to continue. Increasing this leads to earlier termination; decreasing it allows longer refinement. | `0.1` |
 | `period` | Number of generations considered when checking fitness improvement for termination. Reducing this leads to earlier termination; Increasing it allows longer refinement. | `50` |
 | `cv_tol` | Minimum required improvement in the best constraint violation over a given period. Lower values enforce stricter convergence on feasibility; higher values allow earlier termination when constraints change slowly. | `0.001` |
@@ -111,7 +111,7 @@ This algorithm aims to solve the issues faced by Separated NSGA-II with portfoli
 
 The method chains the Separated NSGA-II and NSGA-II algorithms in sequence, such that the solutions output by Separated NSGA-II are used to initialise the NSGA-II population.
 
-Even if the Separated NSGA-II method is unable to find feasible solutions (e.g. solutions that do not respect a portfolio-level CAPEX budget), the NSGA-II method can use these infeasible solutions as a starting point; this is similar to using the heuristic-based population initialisation method.
+Even if the Separated NSGA-II method is unable to find feasible solutions (e.g. solutions that do not respect a portfolio-level CAPEX budget), the NSGA-II method can use these infeasible solutions as a starting point. This is similar to using the heuristic-based population initialisation method.
 
 This approach is especially useful for larger portfolios with more than 5 sites, where the NSGA-II algorithm may take time to converge towards the feasible search space.
 
@@ -134,7 +134,7 @@ The problem is re-formulated as a CAPEX budget allocation problem. Portfolios ar
 
 The top-level optimiser uses the machinery of Bayesian optimisation, although it does not fall neatly into the traditional BO specification; we therefore refer to this as pseudo-Bayesian optimisation. 
 
-At each generation, our pseudo-Bayesian optimiser proposes candidate CAPEX allocations for each sub-portfolio. NSGA-II is then used to find Pareto fronts for each sub-portfolio at their respective CAPEX limit. The solutions are then combined together into portfolio solutions and returned to the top-level pseudo-Bauesian optimiser.
+At each generation, our pseudo-Bayesian optimiser proposes candidate CAPEX allocations for each sub-portfolio. NSGA-II is then used to find Pareto fronts for each sub-portfolio at their respective CAPEX limit. The solutions are then combined together into portfolio solutions and returned to the top-level pseudo-Bayesian optimiser.
 
 #### Limitations
 
@@ -144,7 +144,7 @@ Unfortunately, this algorithm is affected by the same inherent memory limitation
 
 | Name | Description | Default |
 |------|-------------|---------|
-| `n_per_sub_portfolio` | Number of sites included in each sub-portfolio. Increasing this puts more emphasis on the embedded NSGA-II methods; reducing this puts more emphasis on the Bayesian Optimisation machinery. | `3` |
+| `n_per_sub_portfolio` | Number of sites included in each sub-portfolio. Increasing this puts more emphasis on the embedded NSGA-II methods; reducing this puts more emphasis on the Bayesian optimisation machinery. | `3` |
 | `n_generations` | Number of Bayesian optimisation generations to run. | `10` |
 | `batch_size` | Number of evaluations performed per generation. | `1` |
 | `n_initialisation_points` | Number of initial evaluations used to bootstrap the surrogate model. Increasing this improves early model quality and stability; fewer points speed up startup but may lead to noisier early decisions. | `5` |
@@ -172,7 +172,7 @@ We take the same hierarchical setup detailed in the above description of pseudo-
 
 $F(x) = \sum_{i=1}^{k} (w_i \cdot f_i(x)).$
 
-Hence, on top of controling the CAPEX budget for each sub-portfolio, the top-level optimisation algorithm is used to explore different weight vectors $w=(w_1,...,w_k)$.
+Hence, on top of controlling the CAPEX budget for each sub-portfolio, the top-level optimisation algorithm is used to explore different weight vectors $w=(w_1,...,w_k)$.
 
 #### Drawbacks
 
