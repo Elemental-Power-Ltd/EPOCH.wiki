@@ -1,4 +1,6 @@
-EPOCH can do multi-objective optimisation, finding the scenarios that lead to the best cost or carbon savings and the balance between them.
+EPOCH can perform multi-objective optimisation to identify scenarios that jointly maximise cost and carbon savings, and to explore the trade-offs between them.
+
+This page explains how to configure and run optimisation tasks in EPOCH to find asset combinations (e.g. solar PV, heat pumps, batteries) that best balance cost and carbon outcomes. It covers required configuration settings (ranges, objectives and constraints) and the optimisation algorithms available.
 
 ## Site Ranges
 
