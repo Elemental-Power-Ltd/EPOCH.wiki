@@ -31,7 +31,7 @@ However, a set of [default constraints](https://github.com/Elemental-Power-Ltd/E
 
 ## Algorithms
 
-We provide 4 alternative algorithms for use in solving the optimisation problem. These all use genetic algorithms, at least as a fundamendal building block, which allows us to traverse the search space efficiently. We describe each of the four approaches in a bit more detail in separate subsections below. 
+EPOCH supports multiple optimisation algorithms, each suited to different problem sizes and computational budgets. These all use genetic algorithms, at least as a fundamendal building block, which allows us to traverse the search space efficiently. We describe each of the four approaches in a bit more detail in separate subsections below. 
 
 If you are looking to optimise with respect to a single objective (e.g. maximising CO2e emissions savings for a given upper limit on CAPEX spend), then we recommend using NSGA-II, which is a particular class of genetic algorithm.
 
